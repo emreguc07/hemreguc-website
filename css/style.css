@@ -597,9 +597,16 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .showcase__info {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
+}
+
+.showcase__header,
+.showcase__chapters,
+.showcase__actions {
+  position: relative;
+  z-index: 3;
 }
 
 /* Choreographed entrance when showcase enters viewport */
@@ -904,7 +911,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 /* Right stage — quiet atmospheric glow + 3D sculpted titanium carousel */
 .showcase__stage {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
