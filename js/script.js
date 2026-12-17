@@ -524,38 +524,43 @@ if (copyEmailBtn) {
 }
 
 // ---------------------------------------------------------------------------
-// Yakorra screenshot gallery modal (projeler.html)
+// Yakorra interactive inline showcase & fullscreen gallery (projeler.html)
 // ---------------------------------------------------------------------------
 const YAKORRA_SCREENS = [
   {
-    src: '/assets/screenshots/yakorra-01-splash.webp',
-    caption: 'Düşler kapısı açılıyor',
-    noteLeft: "Yakorra'ya hoş geldin",
-    noteRight: 'Kozmik, sakin bir karşılama',
-  },
-  {
-    src: '/assets/screenshots/yakorra-02-anlat.webp',
-    caption: 'Rüyanı anlat',
-    noteLeft: 'Sesli anlat, otomatik yazıya dökülsün',
-    noteRight: 'İstersen sadece yazarak da anlatabilirsin',
-  },
-  {
     src: '/assets/screenshots/yakorra-03-gunlugum.webp',
-    caption: 'Rüya günlüğün',
+    caption: 'Rüya Günlüğün',
+    summary: 'Akıcı hikâye, üç farklı yorum ve o rüyaya özel bir görsel.',
     noteLeft: 'Her rüya kendi kartında saklanır',
     noteRight: 'Yapay zekâ görseli + üç ayrı yorum',
   },
   {
+    src: '/assets/screenshots/yakorra-02-anlat.webp',
+    caption: 'Rüyanı Anlat',
+    summary: 'Uyanır uyanmaz tek dokunuşla anlat, otomatik yazıya dökülsün.',
+    noteLeft: 'Sesli anlat, otomatik yazıya dökülsün',
+    noteRight: 'İstersen sadece yazarak da anlatabilirsin',
+  },
+  {
     src: '/assets/screenshots/yakorra-04-dus-kuresi.webp',
     caption: 'Düş Küresi',
+    summary: 'Diğer rüyacıların paylaşımlarını keşfet, dilersen anonim paylaş.',
     noteLeft: 'Diğer rüyacıların paylaşımlarını keşfet',
     noteRight: 'İstersen anonim bir rumuzla sen de paylaş',
   },
   {
     src: '/assets/screenshots/yakorra-05-uyku-sesler.webp',
-    caption: 'Uyku & sesler',
+    caption: 'Uyku & Sesler',
+    summary: 'Uyku skorunu izle, sakin ses manzaralarıyla uykuya dal.',
     noteLeft: 'Uyku skorunu takip et',
     noteRight: 'Rahatlatıcı ses manzaralarıyla uykuya dal',
+  },
+  {
+    src: '/assets/screenshots/yakorra-01-splash.webp',
+    caption: 'Gece Dostu Karşılama',
+    summary: 'Göz yormayan, dingin ve odaklanmış bir arayüz deneyimi.',
+    noteLeft: "Yakorra'ya hoş geldin",
+    noteRight: 'Kozmik, sakin bir karşılama',
   },
 ];
 
@@ -568,32 +573,20 @@ const ssCaption = document.getElementById('ssCaption');
 const ssDots = document.getElementById('ssDots');
 const ssPhone = document.getElementById('ssPhone');
 
-let ssIndex = 0;
-let ssCurrentFrame = null;
-let ssAnimating = false;
-let ssAnimTimer = null;
-let ssPreloaded = false;
-let ssLastTrigger = null;
+const inlinePhone = document.getElementById('inlinePhone');
+const inlineScreen = document.getElementById('inlineScreen');
+const inlineCounter = document.getElementById('inlineCounter');
+const mobileSummary = document.getElementById('mobileSummary');
+const chapterButtons = Array.from(document.querySelectorAll('#showcaseChapters .chapter'));
+const mobilePillButtons = Array.from(document.querySelectorAll('#mobilePills .mobile-pill'));
 
+let ssPreloaded = false;
 function ssPreloadAll() {
   if (ssPreloaded) return;
   ssPreloaded = true;
   YAKORRA_SCREENS.forEach((screen) => {
     const img = new Image();
     img.src = screen.src;
-  });
-}
-
-function ssBuildDots() {
-  if (!ssDots) return;
-  ssDots.innerHTML = '';
-  YAKORRA_SCREENS.forEach((screen, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'ss-modal__dot';
-    dot.setAttribute('aria-label', `${i + 1}. ekran: ${screen.caption}`);
-    dot.addEventListener('click', () => ssShow(i, i > ssIndex ? 1 : -1));
-    ssDots.appendChild(dot);
   });
 }
 
@@ -608,6 +601,142 @@ function ssMakeFrame(screen) {
   frame.appendChild(img);
   frame.appendChild(scrim);
   return frame;
+}
+
+function ssAnimatePush(container, oldFrame, newFrame, direction, onDone) {
+  newFrame.style.transition = 'none';
+  newFrame.style.transform = `translateX(${direction * 100}%)`;
+  container.appendChild(newFrame);
+  newFrame.offsetWidth; // force reflow
+  newFrame.style.transition = '';
+
+  requestAnimationFrame(() => {
+    newFrame.style.transform = 'translateX(0)';
+    oldFrame.style.transform = `translateX(${direction * -30}%)`;
+    const oldScrim = oldFrame.querySelector('.ss-modal__frame-scrim');
+    if (oldScrim) oldScrim.style.opacity = '0.35';
+  });
+
+  return setTimeout(() => {
+    oldFrame.remove();
+    onDone();
+  }, 520);
+}
+
+// ---- Inline showcase controller ----
+let inlineIndex = 0;
+let inlineCurrentFrame = inlineScreen?.querySelector('.ss-modal__frame') || null;
+let inlineAnimating = false;
+let inlineAnimTimer = null;
+
+function inlineSyncUI(index) {
+  const screen = YAKORRA_SCREENS[index];
+  if (inlineCounter) {
+    inlineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(YAKORRA_SCREENS.length).padStart(2, '0')}`;
+  }
+  if (mobileSummary) {
+    mobileSummary.textContent = screen.summary;
+  }
+  chapterButtons.forEach((btn, i) => {
+    const active = i === index;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  mobilePillButtons.forEach((btn, i) => {
+    const active = i === index;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
+function inlineShow(index, direction) {
+  if (!inlineScreen) return;
+  const newIndex = (index + YAKORRA_SCREENS.length) % YAKORRA_SCREENS.length;
+  if (newIndex === inlineIndex && inlineCurrentFrame) return;
+
+  // Allow snapping smoothly even if user taps rapidly
+  if (inlineAnimating) {
+    clearTimeout(inlineAnimTimer);
+    inlineAnimating = false;
+    inlineScreen.innerHTML = '';
+    if (inlineCurrentFrame) inlineScreen.appendChild(inlineCurrentFrame);
+  }
+
+  const dir = direction || (newIndex > inlineIndex ? 1 : -1);
+  const screen = YAKORRA_SCREENS[newIndex];
+  const oldFrame = inlineCurrentFrame;
+  inlineIndex = newIndex;
+  inlineSyncUI(inlineIndex);
+
+  const newFrame = ssMakeFrame(screen);
+  if (!oldFrame || !direction) {
+    inlineScreen.innerHTML = '';
+    inlineScreen.appendChild(newFrame);
+    inlineCurrentFrame = newFrame;
+    return;
+  }
+
+  inlineAnimating = true;
+  inlineAnimTimer = ssAnimatePush(inlineScreen, oldFrame, newFrame, dir, () => {
+    inlineCurrentFrame = newFrame;
+    inlineAnimating = false;
+  });
+}
+
+if (inlineScreen) {
+  ssPreloadAll();
+  inlineSyncUI(0);
+
+  chapterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.screen);
+      inlineShow(idx, idx >= inlineIndex ? 1 : -1);
+    });
+  });
+
+  mobilePillButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.screen);
+      inlineShow(idx, idx >= inlineIndex ? 1 : -1);
+    });
+  });
+
+  document.getElementById('inlinePrev')?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
+  document.getElementById('inlineNext')?.addEventListener('click', () => inlineShow(inlineIndex + 1, 1));
+
+  // Direct thumb swipe on inline mobile phone
+  let inlineTouchX = null;
+  inlinePhone?.addEventListener('touchstart', (e) => {
+    inlineTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  inlinePhone?.addEventListener('touchend', (e) => {
+    if (inlineTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - inlineTouchX;
+    if (Math.abs(dx) > 36) {
+      inlineShow(dx > 0 ? inlineIndex - 1 : inlineIndex + 1, dx > 0 ? -1 : 1);
+    }
+    inlineTouchX = null;
+  });
+}
+
+// ---- Fullscreen modal gallery controller ----
+let ssIndex = 0;
+let ssCurrentFrame = null;
+let ssAnimating = false;
+let ssAnimTimer = null;
+let ssLastTrigger = null;
+
+function ssBuildDots() {
+  if (!ssDots) return;
+  ssDots.innerHTML = '';
+  YAKORRA_SCREENS.forEach((screen, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'ss-modal__dot';
+    dot.setAttribute('aria-label', `${i + 1}. ekran: ${screen.caption}`);
+    dot.addEventListener('click', () => ssShow(i, i > ssIndex ? 1 : -1));
+    ssDots.appendChild(dot);
+  });
 }
 
 function ssRenderNote(container, side, text) {
@@ -663,26 +792,11 @@ function ssShow(index, direction) {
 
   const oldFrame = ssCurrentFrame;
   ssAnimating = true;
-
-  newFrame.style.transition = 'none';
-  newFrame.style.transform = `translateX(${direction * 100}%)`;
-  ssScreen.appendChild(newFrame);
-  newFrame.offsetWidth; // force reflow
-  newFrame.style.transition = '';
-
-  requestAnimationFrame(() => {
-    newFrame.style.transform = 'translateX(0)';
-    oldFrame.style.transform = `translateX(${direction * -30}%)`;
-    const oldScrim = oldFrame.querySelector('.ss-modal__frame-scrim');
-    if (oldScrim) oldScrim.style.opacity = '0.35';
-  });
-
   clearTimeout(ssAnimTimer);
-  ssAnimTimer = setTimeout(() => {
-    oldFrame.remove();
+  ssAnimTimer = ssAnimatePush(ssScreen, oldFrame, newFrame, direction, () => {
     ssCurrentFrame = newFrame;
     ssAnimating = false;
-  }, 520);
+  });
 }
 
 function ssGetFocusable() {
@@ -701,7 +815,7 @@ function ssOpen(startIndex, triggerEl) {
   ssAnimating = false;
   ssIndex = -1;
   ssCurrentFrame = null;
-  ssShow(startIndex || 0);
+  ssShow(typeof startIndex === 'number' ? startIndex : inlineIndex);
   ssModal.classList.add('is-open');
   ssModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -715,6 +829,10 @@ function ssClose() {
   ssModal.classList.remove('is-open');
   ssModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  // Sync inline phone to whichever screen the user finished viewing in fullscreen
+  if (inlineScreen && ssIndex >= 0 && ssIndex !== inlineIndex) {
+    inlineShow(ssIndex, 0);
+  }
   if (ssLastTrigger && typeof ssLastTrigger.focus === 'function') {
     ssLastTrigger.focus();
   }
@@ -723,14 +841,8 @@ function ssClose() {
 const ssTrigger = document.getElementById('ssTrigger');
 const ssTriggerBtn = document.getElementById('ssTriggerBtn');
 
-ssTrigger?.addEventListener('click', () => ssOpen(0, ssTrigger));
-ssTrigger?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    ssOpen(0, ssTrigger);
-  }
-});
-ssTriggerBtn?.addEventListener('click', () => ssOpen(0, ssTriggerBtn));
+ssTrigger?.addEventListener('click', () => ssOpen(inlineIndex, ssTrigger));
+ssTriggerBtn?.addEventListener('click', () => ssOpen(inlineIndex, ssTriggerBtn));
 
 ssModalClose?.addEventListener('click', ssClose);
 document.getElementById('ssPrev')?.addEventListener('click', () => ssShow(ssIndex - 1, -1));
@@ -770,7 +882,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Touch swipe support
+// Touch swipe support inside fullscreen modal
 let ssTouchStartX = null;
 ssPhone?.addEventListener('touchstart', (e) => {
   ssTouchStartX = e.touches[0].clientX;
