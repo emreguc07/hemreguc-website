@@ -1153,9 +1153,6 @@ function ssClose() {
   }
 }
 
-const ssTriggerBtn = document.getElementById('ssTriggerBtn');
-ssTriggerBtn?.addEventListener('click', () => ssOpen(inlineIndex, ssTriggerBtn));
-
 ssModalClose?.addEventListener('click', ssClose);
 document.getElementById('ssPrev')?.addEventListener('click', () => ssShow(ssIndex - 1, -1));
 document.getElementById('ssNext')?.addEventListener('click', () => ssShow(ssIndex + 1, 1));
