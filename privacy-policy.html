@@ -3,176 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0c">
 <title>Yakorra — Gizlilik Politikası</title>
 <meta name="description" content="Yakorra rüya günlüğü uygulamasının gizlilik politikası: toplanan veriler, üçüncü taraf işlemciler ve kullanıcı hakları.">
-<link rel="canonical" href="https://hemreguc.com/privacy-policy.html">
+<link rel="canonical" href="https://hemreguc.com/privacy-policy">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hemreguc.com/privacy-policy.html">
+<meta property="og:site_name" content="Hasan Emre Güç">
+<meta property="og:url" content="https://hemreguc.com/privacy-policy">
 <meta property="og:title" content="Yakorra — Gizlilik Politikası">
 <meta property="og:description" content="Yakorra rüya günlüğü uygulamasının gizlilik politikası: toplanan veriler, üçüncü taraf işlemciler ve kullanıcı hakları.">
-<meta property="og:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta property="og:image" content="https://hemreguc.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yakorra — Gizlilik Politikası">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yakorra — Gizlilik Politikası">
 <meta name="twitter:description" content="Yakorra rüya günlüğü uygulamasının gizlilik politikası: toplanan veriler, üçüncü taraf işlemciler ve kullanıcı hakları.">
-<meta name="twitter:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta name="twitter:image" content="https://hemreguc.com/assets/og-image.jpg">
 
-<link rel="icon" type="image/png" href="assets/logo-transparent.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
-<style>
-  .legal-header {
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-alt);
-  }
-  .legal-header .container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .legal-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .legal-brand img { width: 28px; height: 28px; }
-  .legal-brand span {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-  .legal-back {
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .legal-back:hover { color: var(--text); }
-
-  .legal-main {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 56px 24px 96px;
-  }
-  .legal-eyebrow {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin: 0 0 12px;
-  }
-  .legal-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 700;
-    line-height: 1.15;
-    margin: 0 0 14px;
-  }
-  .legal-updated {
-    color: var(--text-dim);
-    font-size: 14px;
-    margin: 0 0 40px;
-  }
-  .legal-lead {
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.75;
-    margin: 0 0 40px;
-    padding: 18px 20px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-  .legal-section { margin: 0 0 40px; }
-  .legal-section h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    margin: 0 0 14px;
-    padding-top: 6px;
-  }
-  .legal-section h3 {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 22px 0 8px;
-    color: var(--text);
-  }
-  .legal-section p, .legal-section li {
-    color: var(--text-dim);
-    font-size: 15px;
-    line-height: 1.75;
-  }
-  .legal-section ul { margin: 0 0 14px; padding-left: 20px; }
-  .legal-section li { margin-bottom: 8px; }
-  .legal-section strong { color: var(--text); font-weight: 600; }
-  .legal-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 8px 0 20px;
-    font-size: 14px;
-  }
-  .legal-table th, .legal-table td {
-    text-align: left;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-dim);
-    vertical-align: top;
-  }
-  .legal-table th {
-    color: var(--text);
-    font-weight: 600;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-  }
-  .legal-table td strong { color: var(--text); }
-  .legal-contact {
-    padding: 22px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-  .legal-contact a {
-    color: var(--cyan);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .legal-contact a:hover { text-decoration: underline; }
-  @media (max-width: 600px) {
-    .legal-table { display: block; overflow-x: auto; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
+<a href="#main" class="skip-link">İçeriğe geç</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <header class="legal-header">
   <div class="container">
-    <a href="index.html" class="legal-brand">
-      <img src="assets/logo-transparent.png" alt="">
+    <a href="/projeler" class="legal-brand">
+      <img src="/assets/yakorra-logo.webp" alt="" width="32" height="24">
       <span>YAKORRA</span>
     </a>
-    <a href="index.html" class="legal-back">← Anasayfaya dön</a>
+    <a href="/" class="legal-back">← Ana sayfaya dön</a>
   </div>
 </header>
 
-<main class="legal-main">
+<main id="main" class="legal-main">
   <p class="legal-eyebrow">Yasal</p>
   <h1 class="legal-title">Gizlilik Politikası</h1>
-  <p class="legal-updated">Son güncelleme: 26 Ağustos 2026</p>
+  <p class="legal-updated">Son güncelleme: 17 Aralık 2026</p>
 
   <p class="legal-lead">
     Yakorra, rüyalarını sesli veya yazılı olarak kaydedip yapay zekâ ile yorumlayan bir rüya günlüğü
@@ -235,14 +113,24 @@
       aşağıdaki yapay zekâ servis sağlayıcılarına iletilir. Cihazın bu servislere doğrudan bağlanmaz —
       tüm istekler bizim kendi backend sunucumuzdan geçer:
     </p>
-    <table class="legal-table">
-      <tr><th>Sağlayıcı</th><th>Amaç</th><th>Gönderilen veri</th></tr>
-      <tr><td><strong>Groq</strong></td><td>Sesin yazıya çevrilmesi (konuşma tanıma)</td><td>Ses kaydı</td></tr>
-      <tr><td><strong>Google Gemini</strong> / Groq (yedek)</td><td>Rüya yorumlama, başlık ve görsel açıklaması üretimi</td><td>Rüya metni</td></tr>
-      <tr><td><strong>Google Imagen 3</strong>, Cloudflare Workers AI, Pollinations.ai (sırayla yedek)</td><td>Rüya görselinin üretilmesi</td><td>Yapay zekânın ürettiği görsel açıklaması</td></tr>
-      <tr><td><strong>Google AdMob</strong></td><td>Premium olmayan kullanıcılara reklam gösterimi</td><td>Reklam kimliği (advertising ID) ve temel reklam etkileşim verileri</td></tr>
-      <tr><td><strong>RevenueCat</strong></td><td>Abonelik/satın alma doğrulama, premium ve düş jetonu hakkı yönetimi</td><td>Play Store satın alma bilgisi, hesap kimliğin (uid)</td></tr>
-    </table>
+    <div class="legal-table-wrap">
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th scope="col">Sağlayıcı</th>
+            <th scope="col">Amaç</th>
+            <th scope="col">Gönderilen veri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Groq</strong></td><td>Sesin yazıya çevrilmesi (konuşma tanıma)</td><td>Ses kaydı</td></tr>
+          <tr><td><strong>Google Gemini</strong> / Groq (yedek)</td><td>Rüya yorumlama, başlık ve görsel açıklaması üretimi</td><td>Rüya metni</td></tr>
+          <tr><td><strong>Google Imagen 3</strong>, Cloudflare Workers AI, Pollinations.ai (sırayla yedek)</td><td>Rüya görselinin üretilmesi</td><td>Yapay zekânın ürettiği görsel açıklaması</td></tr>
+          <tr><td><strong>Google AdMob</strong></td><td>Premium olmayan kullanıcılara reklam gösterimi</td><td>Reklam kimliği (advertising ID) ve temel reklam etkileşim verileri</td></tr>
+          <tr><td><strong>RevenueCat</strong></td><td>Abonelik/satın alma doğrulama, premium ve düş jetonu hakkı yönetimi</td><td>Google Play / App Store satın alma bilgisi, hesap kimliğin (uid)</td></tr>
+        </tbody>
+      </table>
+    </div>
     <p>
       Ayrıca hesap ve içerik verilerin Google Firebase altyapısında (Authentication, Firestore, Storage)
       barındırılır; backend sunucumuz Render üzerinde çalışır.
@@ -295,12 +183,13 @@
   </section>
 
   <section class="legal-section">
-    <h2>7. Haklarınız</h2>
+    <h2>7. Hakların</h2>
     <p>
-      Verilerine erişme, düzeltme, taşınabilirliğini isteme ve silinmesini talep etme hakkına sahipsin.
-      Bu hakların büyük kısmını doğrudan uygulama içinden kullanabilirsin (rüya düzenleme/silme, Düş
-      Küresi paylaşımını geri çekme, hesap silme); ek bir talebin olursa aşağıdaki adresten bize
-      ulaşabilirsin.
+      6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili mevzuat kapsamında verilerine
+      erişme, düzeltme, taşınabilirliğini isteme ve silinmesini talep etme hakkına sahipsin. Bu
+      hakların büyük kısmını doğrudan uygulama içinden kullanabilirsin (rüya düzenleme/silme, Düş
+      Küresi paylaşımını geri çekme, hesap silme); ek bir talebin olursa veri sorumlusu olarak
+      aşağıdaki iletişim adresinden bize ulaşabilirsin.
     </p>
   </section>
 
@@ -314,8 +203,8 @@
   </section>
 
   <section class="legal-section legal-contact">
-    <h2 style="margin-top:0;">İletişim</h2>
-    <p style="margin-bottom:0;">
+    <h2>İletişim</h2>
+    <p>
       Gizlilik ile ilgili sorularını veya taleplerini
       <a href="mailto:emreguchasan@gmail.com">emreguchasan@gmail.com</a>
       adresine yazarak bize iletebilirsin.
@@ -324,10 +213,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Hasan Emre Güç. Tüm hakları saklıdır.</p>
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> Hasan Emre Güç. Tüm hakları saklıdır.</p>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="/">Ana Sayfa</a>
+      <a href="/projeler">Projeler</a>
+      <a href="/hakkimda">Hakkımda</a>
+      <a href="/iletisim">İletişim</a>
+      <a href="https://github.com/emreguc07" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
 </footer>
 
+<script src="/js/script.js"></script>
 </body>
 </html>

@@ -3,78 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0c">
 <title>Sayfa Bulunamadı — Hasan Emre Güç</title>
 <meta name="description" content="Aradığınız sayfa bulunamadı.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://hemreguc.com/404.html">
 
-<link rel="icon" type="image/png" href="assets/logo-transparent.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<style>
-  .not-found { text-align: center; }
-  .not-found .code {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(80px, 18vw, 160px);
-    font-weight: 700;
-    line-height: 1;
-    margin: 0 0 8px;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .not-found h2 {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--heading);
-    margin: 0 0 12px;
-  }
-</style>
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
+<a href="#main" class="skip-link">İçeriğe geç</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header">
-  <nav class="nav container">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-transparent.png" alt="" class="brand-mark">
+  <nav class="nav container" aria-label="Ana menü">
+    <a href="/" class="brand">
+      <img src="/assets/logo-transparent.webp" alt="" width="30" height="30" class="brand-mark">
       <span class="brand-name">HASAN EMRE GÜÇ</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
 
     <ul class="nav-links" id="navLinks">
       <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
-      <li><a href="index.html">ANA SAYFA</a></li>
-      <li><a href="projeler.html">PROJELER</a></li>
-      <li><a href="hakkimda.html">HAKKIMDA</a></li>
-      <li><a href="iletisim.html">İLETİŞİM</a></li>
+      <li><a href="/">ANA SAYFA</a></li>
+      <li><a href="/projeler">PROJELER</a></li>
+      <li><a href="/hakkimda">HAKKIMDA</a></li>
+      <li><a href="/iletisim">İLETİŞİM</a></li>
     </ul>
   </nav>
 </header>
 
-<main class="page-main">
+<main id="main" class="page-main">
   <section class="section page-hero contact not-found reveal">
-    <p class="code">404</p>
-    <h2>Aradığın sayfa burada değil</h2>
-    <p class="contact-lead">Silinmiş, taşınmış ya da hiç var olmamış olabilir — ama merak etme, ana sayfa hâlâ yerinde.</p>
-    <a class="contact-cta" href="index.html">Ana Sayfaya Dön</a>
+    <div class="container">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Aradığın sayfa burada değil</h1>
+      <p class="contact-lead">Silinmiş, taşınmış ya da hiç var olmamış olabilir — ama merak etme, ana sayfa hâlâ yerinde.</p>
+      <a class="contact-cta" href="/">Ana Sayfaya Dön</a>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>&copy; <span id="year"></span> Hasan Emre Güç. Tüm hakları saklıdır.</p>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="/projeler">Projeler</a>
+      <a href="/hakkimda">Hakkımda</a>
+      <a href="/iletisim">İletişim</a>
+      <a href="/privacy-policy">Gizlilik Politikası</a>
+      <a href="https://github.com/emreguc07" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="/js/script.js"></script>
 </body>
 </html>

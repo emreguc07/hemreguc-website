@@ -3,71 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0c">
 <title>Hakkımda — Hasan Emre Güç</title>
-<meta name="description" content="Hasan Emre Güç hakkında — yazılım geliştirici ve mühendis.">
-<link rel="canonical" href="https://hemreguc.com/hakkimda.html">
+<meta name="description" content="Hasan Emre Güç hakkında — yazılım geliştirici, mobil uygulama mühendisi ve HEG Apps kurucusu.">
+<link rel="canonical" href="https://hemreguc.com/hakkimda">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hemreguc.com/hakkimda.html">
+<meta property="og:site_name" content="Hasan Emre Güç">
+<meta property="og:url" content="https://hemreguc.com/hakkimda">
 <meta property="og:title" content="Hakkımda — Hasan Emre Güç">
-<meta property="og:description" content="Hasan Emre Güç hakkında — yazılım geliştirici ve mühendis.">
-<meta property="og:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta property="og:description" content="Hasan Emre Güç hakkında — yazılım geliştirici, mobil uygulama mühendisi ve HEG Apps kurucusu.">
+<meta property="og:image" content="https://hemreguc.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hasan Emre Güç — Hakkımda">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hakkımda — Hasan Emre Güç">
-<meta name="twitter:description" content="Hasan Emre Güç hakkında — yazılım geliştirici ve mühendis.">
-<meta name="twitter:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta name="twitter:description" content="Hasan Emre Güç hakkında — yazılım geliştirici, mobil uygulama mühendisi ve HEG Apps kurucusu.">
+<meta name="twitter:image" content="https://hemreguc.com/assets/og-image.jpg">
 
-<link rel="icon" type="image/png" href="assets/logo-transparent.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
+<a href="#main" class="skip-link">İçeriğe geç</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header">
-  <nav class="nav container">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-transparent.png" alt="" class="brand-mark">
+  <nav class="nav container" aria-label="Ana menü">
+    <a href="/" class="brand">
+      <img src="/assets/logo-transparent.webp" alt="" width="30" height="30" class="brand-mark">
       <span class="brand-name">HASAN EMRE GÜÇ</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
 
     <ul class="nav-links" id="navLinks">
       <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
-      <li><a href="index.html">ANA SAYFA</a></li>
-      <li><a href="projeler.html">PROJELER</a></li>
-      <li><a href="hakkimda.html" class="active">HAKKIMDA</a></li>
-      <li><a href="iletisim.html">İLETİŞİM</a></li>
+      <li><a href="/">ANA SAYFA</a></li>
+      <li><a href="/projeler">PROJELER</a></li>
+      <li><a href="/hakkimda" class="active" aria-current="page">HAKKIMDA</a></li>
+      <li><a href="/iletisim">İLETİŞİM</a></li>
     </ul>
   </nav>
 </header>
 
-
-<main class="page-main">
+<main id="main" class="page-main">
   <section class="section page-hero reveal">
-    <h2 class="section-title"><span class="num">02.</span> Hakkımda</h2>
-    <div class="about-grid">
-      <p>
-        Merhaba, ben Hasan Emre Güç. Yazılım geliştirme ile ürün fikrini gerçek, çalışan bir deneyime
-        dönüştürmekle ilgileniyorum — mobil uygulamalardan backend servislere, arayüz tasarımından
-        API entegrasyonlarına kadar sürecin tamamında yer almayı seviyorum.
-      </p>
-      <div class="about-stack">
-        <h4>Kullandığım teknolojiler</h4>
-        <div class="stack-tags">
-          <span>Flutter / Dart</span>
-          <span>JavaScript / Node.js</span>
-          <span>Firebase</span>
-          <span>REST API tasarımı</span>
-          <span>Git</span>
+    <div class="container">
+      <h1 class="section-title"><span class="num">02.</span> Hakkımda</h1>
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>
+            Merhaba, ben <strong>Hasan Emre Güç</strong>. Yazılım geliştirme ile bir ürün fikrini
+            uçtan uca gerçek, hızlı ve keyifle kullanılan bir deneyime dönüştürmeye odaklanıyorum.
+          </p>
+          <p>
+            <strong>HEG Apps</strong> çatısı altında mobil uygulamalardan backend servislere,
+            arayüz tasarımından yapay zekâ ve bulut API entegrasyonlarına kadar ürün geliştirme
+            sürecinin tüm katmanlarını kendim tasarlayıp inşa ediyorum.
+          </p>
+          <p>
+            Temiz mimari, yüksek performans ve kullanıcıya hissettirmeden çalışan güçlü altyapılar
+            kurmak en çok önem verdiğim prensipler.
+          </p>
+          <div class="about-cta">
+            <a href="/projeler" class="btn-outline">Projelerimi İncele</a>
+            <a href="/iletisim" class="btn-link">İletişime Geç →</a>
+          </div>
+        </div>
+
+        <div class="about-stack">
+          <div class="about-stack-group">
+            <h2>Mobil &amp; Arayüz</h2>
+            <div class="stack-tags">
+              <span>Flutter / Dart</span>
+              <span>HTML / CSS / JavaScript</span>
+              <span>UI/UX &amp; Animasyon</span>
+            </div>
+          </div>
+
+          <div class="about-stack-group">
+            <h2>Backend &amp; Bulut</h2>
+            <div class="stack-tags">
+              <span>Node.js</span>
+              <span>REST API Tasarımı</span>
+              <span>Firebase (Auth · Firestore · Storage)</span>
+              <span>Cloudflare &amp; Render</span>
+            </div>
+          </div>
+
+          <div class="about-stack-group">
+            <h2>Yapay Zekâ &amp; Ürün Altyapısı</h2>
+            <div class="stack-tags">
+              <span>Google Gemini &amp; Imagen</span>
+              <span>Groq (Ses Tanıma &amp; LLM)</span>
+              <span>RevenueCat &amp; AdMob</span>
+              <span>Git</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -75,11 +120,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>&copy; <span id="year"></span> Hasan Emre Güç. Tüm hakları saklıdır.</p>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="/projeler">Projeler</a>
+      <a href="/hakkimda">Hakkımda</a>
+      <a href="/iletisim">İletişim</a>
+      <a href="/privacy-policy">Gizlilik Politikası</a>
+      <a href="https://github.com/emreguc07" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="/js/script.js"></script>
 </body>
 </html>

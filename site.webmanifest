@@ -1,0 +1,22 @@
+{
+  "name": "Hasan Emre Güç — HEG Apps",
+  "short_name": "HEG Apps",
+  "description": "Hasan Emre Güç — Yazılım geliştirici ve mobil uygulama mühendisi.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo-transparent.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

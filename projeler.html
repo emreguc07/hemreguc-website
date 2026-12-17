@@ -3,121 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0c">
 <title>Projeler — Hasan Emre Güç</title>
-<meta name="description" content="Hasan Emre Güç'ün geliştirdiği projeler.">
-<link rel="canonical" href="https://hemreguc.com/projeler.html">
+<meta name="description" content="Hasan Emre Güç'ün geliştirdiği mobil uygulamalar ve yazılım projeleri — Yakorra yapay zekâ destekli rüya günlüğü ve daha fazlası.">
+<link rel="canonical" href="https://hemreguc.com/projeler">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hemreguc.com/projeler.html">
+<meta property="og:site_name" content="Hasan Emre Güç">
+<meta property="og:url" content="https://hemreguc.com/projeler">
 <meta property="og:title" content="Projeler — Hasan Emre Güç">
-<meta property="og:description" content="Hasan Emre Güç'ün geliştirdiği projeler.">
-<meta property="og:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta property="og:description" content="Hasan Emre Güç'ün geliştirdiği mobil uygulamalar ve yazılım projeleri — Yakorra ve daha fazlası.">
+<meta property="og:image" content="https://hemreguc.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hasan Emre Güç — Projeler ve Yakorra">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projeler — Hasan Emre Güç">
-<meta name="twitter:description" content="Hasan Emre Güç'ün geliştirdiği projeler.">
-<meta name="twitter:image" content="https://hemreguc.com/assets/hero-frame-045.webp">
+<meta name="twitter:description" content="Hasan Emre Güç'ün geliştirdiği mobil uygulamalar ve yazılım projeleri — Yakorra ve daha fazlası.">
+<meta name="twitter:image" content="https://hemreguc.com/assets/og-image.jpg">
 
-<link rel="icon" type="image/png" href="assets/logo-transparent.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Yakorra",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "tr",
+  "description": "Rüyalarını sesli veya yazılı kaydedip yapay zekâ ile hikâyeleştiren, üç ayrı perspektifte yorumlayan ve özel görseller üreten Türkçe rüya günlüğü uygulaması.",
+  "author": {
+    "@type": "Person",
+    "name": "Hasan Emre Güç",
+    "url": "https://hemreguc.com/"
+  }
+}
+</script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
+<a href="#main" class="skip-link">İçeriğe geç</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header">
-  <nav class="nav container">
-    <a href="index.html" class="brand">
-      <img src="assets/logo-transparent.png" alt="" class="brand-mark">
+  <nav class="nav container" aria-label="Ana menü">
+    <a href="/" class="brand">
+      <img src="/assets/logo-transparent.webp" alt="" width="30" height="30" class="brand-mark">
       <span class="brand-name">HASAN EMRE GÜÇ</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
 
     <ul class="nav-links" id="navLinks">
       <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
-      <li><a href="index.html">ANA SAYFA</a></li>
-      <li><a href="projeler.html" class="active">PROJELER</a></li>
-      <li><a href="hakkimda.html">HAKKIMDA</a></li>
-      <li><a href="iletisim.html">İLETİŞİM</a></li>
+      <li><a href="/">ANA SAYFA</a></li>
+      <li><a href="/projeler" class="active" aria-current="page">PROJELER</a></li>
+      <li><a href="/hakkimda">HAKKIMDA</a></li>
+      <li><a href="/iletisim">İLETİŞİM</a></li>
     </ul>
   </nav>
 </header>
 
-
-<main class="page-main">
+<main id="main" class="page-main">
   <section class="section page-hero reveal">
-    <h2 class="section-title"><span class="num">01.</span> Projeler</h2>
-    <article class="feature-project reveal">
-      <div class="feature-project__visual" id="ssTrigger" role="button" tabindex="0" aria-label="Yakorra ekran görüntülerini gör">
-        <div class="feature-project__sweep" aria-hidden="true"></div>
-        <img src="assets/yakorra-logo.webp" alt="Yakorra" class="feature-project__icon">
-        <span class="feature-project__hint">📱 Ekran görüntülerini gör</span>
-      </div>
-      <div class="feature-project__body">
-        <div class="project-tag">Öne Çıkan</div>
-        <h3>Yakorra</h3>
-        <p class="feature-project__tagline">Rüyalarını anlat, gerisini yapay zekâya bırak.</p>
-        <p>
-          Türkçe bir rüya günlüğü uygulaması. Her sabah unutulmaya yüz tutan rüyaları
-          kaybolmadan yakalıyor: anlat, yapay zekâ senin için daha akıcı bir hikâyeye
-          dönüştürsün, yorumlasın ve hayal bile edemeyeceğin bir görselle hayat versin.
-        </p>
-        <ul class="feature-list">
-          <li>Rüyanı sesli ya da yazıyla anlat</li>
-          <li>Yapay zekâ, anlattığını akıcı bir hikâyeye dönüştürür</li>
-          <li>Psikolojik, geleneksel ve rehber niteliğinde üç ayrı yorum</li>
-          <li>Her rüya için özel, kimsede olmayan bir görsel üretir</li>
-          <li>"Düş Küresi"nde dilersen rüyanı başkalarıyla paylaş</li>
-          <li>Tüm rüyaların, sana özel bir arşivde saklanır</li>
-        </ul>
-      </div>
-    </article>
+    <div class="container">
+      <h1 class="section-title"><span class="num">01.</span> Projeler</h1>
 
-    <div class="projects-grid">
-      <article class="project-card">
-        <div class="project-tag">Yakında</div>
-        <h3>Yeni Proje</h3>
-        <p>Yakında eklenecek. Bu alan bir sonraki projeni tanıtmak için hazır.</p>
+      <article class="feature-project reveal">
+        <div class="feature-project__visual" id="ssTrigger" role="button" tabindex="0" aria-label="Yakorra ekran görüntülerini gör">
+          <div class="feature-project__sweep" aria-hidden="true"></div>
+          <img src="/assets/yakorra-logo.webp" alt="Yakorra logosu" width="220" height="164" class="feature-project__icon">
+          <span class="feature-project__hint">Ekran görüntülerini incele</span>
+        </div>
+
+        <div class="feature-project__body">
+          <div class="feature-project__head">
+            <span class="project-tag">Öne Çıkan</span>
+            <span class="project-status">Android &amp; iOS · Yakında</span>
+          </div>
+          <h2>Yakorra</h2>
+          <p class="feature-project__tagline">Rüyalarını anlat, gerisini yapay zekâya bırak.</p>
+          <p>
+            Türkçe bir rüya günlüğü uygulaması. Her sabah unutulmaya yüz tutan rüyaları
+            kaybolmadan yakalıyor: anlat, yapay zekâ senin için daha akıcı bir hikâyeye
+            dönüştürsün, yorumlasın ve hayal bile edemeyeceğin bir görselle hayat versin.
+          </p>
+          <ul class="feature-list">
+            <li>Rüyanı sesli ya da yazıyla anlat</li>
+            <li>Yapay zekâ, anlattığını akıcı bir hikâyeye dönüştürür</li>
+            <li>Psikolojik, geleneksel ve rehber niteliğinde üç ayrı yorum</li>
+            <li>Her rüya için özel, kimsede olmayan bir görsel üretir</li>
+            <li>"Düş Küresi"nde dilersen rüyanı anonim olarak paylaş</li>
+            <li>Uyku skoru takibi ve rahatlatıcı ses manzaraları</li>
+          </ul>
+
+          <div class="project-stack" aria-label="Yakorra teknolojileri">
+            <span>Flutter / Dart</span>
+            <span>Firebase</span>
+            <span>Node.js</span>
+            <span>Gemini &amp; Groq AI</span>
+            <span>RevenueCat</span>
+          </div>
+
+          <div class="feature-actions">
+            <button type="button" class="btn-outline" id="ssTriggerBtn">Ekran Görüntülerini Gör</button>
+            <a href="/privacy-policy" class="btn-link">Gizlilik Politikası</a>
+          </div>
+        </div>
       </article>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <span class="project-tag">HEG Apps</span>
+            <h2>Sırada Yeni Ürünler Var</h2>
+            <p>
+              HEG Apps çatısı altında yeni mobil uygulama ve servis fikirleri geliştirme aşamasında.
+              Açık kaynak çalışmalarımı ve güncel depolarımı GitHub üzerinden takip edebilirsin.
+            </p>
+          </div>
+          <a href="https://github.com/emreguc07" target="_blank" rel="noopener noreferrer" class="project-card__link">GitHub Profilimi Gör →</a>
+        </article>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>&copy; <span id="year"></span> Hasan Emre Güç. Tüm hakları saklıdır.</p>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="/projeler">Projeler</a>
+      <a href="/hakkimda">Hakkımda</a>
+      <a href="/iletisim">İletişim</a>
+      <a href="/privacy-policy">Gizlilik Politikası</a>
+      <a href="https://github.com/emreguc07" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
 </footer>
 
 <!-- ============ YAKORRA EKRAN GÖRÜNTÜSÜ GALERİSİ ============ -->
-<div class="ss-modal" id="ssModal">
-  <button class="ss-modal__close" id="ssModalClose" aria-label="Kapat">✕</button>
+<div class="ss-modal" id="ssModal" role="dialog" aria-modal="true" aria-labelledby="ssCaption" aria-hidden="true">
+  <button type="button" class="ss-modal__close" id="ssModalClose" aria-label="Galeriyi kapat">✕</button>
   <div class="ss-modal__stage">
-    <div class="ss-modal__notes ss-modal__notes--left" id="ssNotesLeft"></div>
+    <div class="ss-modal__notes ss-modal__notes--left" id="ssNotesLeft" aria-hidden="true"></div>
 
-    <button class="ss-modal__nav ss-modal__nav--prev" id="ssPrev" aria-label="Önceki ekran">‹</button>
+    <button type="button" class="ss-modal__nav ss-modal__nav--prev" id="ssPrev" aria-label="Önceki ekran">‹</button>
 
     <div class="ss-modal__phone-wrap">
       <div class="ss-modal__phone" id="ssPhone">
         <div class="ss-modal__screen" id="ssScreen"></div>
       </div>
-      <p class="ss-modal__caption" id="ssCaption"></p>
-      <div class="ss-modal__dots" id="ssDots"></div>
+      <p class="ss-modal__caption" id="ssCaption" aria-live="polite"></p>
+      <div class="ss-modal__dots" id="ssDots" role="group" aria-label="Ekran seçimi"></div>
     </div>
 
-    <button class="ss-modal__nav ss-modal__nav--next" id="ssNext" aria-label="Sonraki ekran">›</button>
+    <button type="button" class="ss-modal__nav ss-modal__nav--next" id="ssNext" aria-label="Sonraki ekran">›</button>
 
-    <div class="ss-modal__notes ss-modal__notes--right" id="ssNotesRight"></div>
+    <div class="ss-modal__notes ss-modal__notes--right" id="ssNotesRight" aria-hidden="true"></div>
   </div>
 </div>
 
-<script src="js/script.js"></script>
+<script src="/js/script.js"></script>
 </body>
 </html>
