@@ -153,6 +153,66 @@ if (canvas) {
     ctx.restore();
   }
 
+  // Portrait mobile/tablet adaptive camera keyframes: [frameIdx, visibleWidthFrac, cx, cy]
+  // Keeps wide scenes (exploded parts & 4-phone showcase) 100% inside the screen,
+  // then smoothly zooms in for single-phone scenes so the final HEG Apps phone stays bold.
+  const PORTRAIT_KEYFRAMES = [
+    [0,   0.74, 0.475, 0.44],
+    [22,  0.64, 0.475, 0.44],
+    [45,  0.46, 0.470, 0.44],
+    [58,  0.46, 0.440, 0.44],
+    [68,  0.76, 0.450, 0.44],
+    [82,  0.78, 0.445, 0.44],
+    [96,  0.64, 0.490, 0.44],
+    [115, 0.46, 0.500, 0.43],
+    [129, 0.46, 0.500, 0.43],
+  ];
+
+  function getPortraitCamera(frameFloat) {
+    for (let i = 0; i < PORTRAIT_KEYFRAMES.length - 1; i++) {
+      const [f0, v0, cx0, cy0] = PORTRAIT_KEYFRAMES[i];
+      const [f1, v1, cx1, cy1] = PORTRAIT_KEYFRAMES[i + 1];
+      if (frameFloat >= f0 && frameFloat <= f1) {
+        const raw = f1 > f0 ? (frameFloat - f0) / (f1 - f0) : 0;
+        const t = raw * raw * (3 - 2 * raw); // smoothstep
+        return {
+          visW: v0 + (v1 - v0) * t,
+          cx: cx0 + (cx1 - cx0) * t,
+          cy: cy0 + (cy1 - cy0) * t,
+        };
+      }
+    }
+    const last = PORTRAIT_KEYFRAMES[PORTRAIT_KEYFRAMES.length - 1];
+    return { visW: last[1], cx: last[2], cy: last[3] };
+  }
+
+  function featherVerticalLayer(dy, dh) {
+    const w = sharpLayer.width;
+    const h = sharpLayer.height;
+    const fadeTop = dy > 2;
+    const fadeBottom = dy + dh < h - 2;
+    if (!fadeTop && !fadeBottom) return;
+
+    sharpLayerCtx.save();
+    sharpLayerCtx.globalCompositeOperation = 'destination-in';
+    const grad = sharpLayerCtx.createLinearGradient(0, dy, 0, dy + dh);
+    if (fadeTop) {
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.14, 'rgba(0,0,0,1)');
+    } else {
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+    }
+    if (fadeBottom) {
+      grad.addColorStop(0.82, 'rgba(0,0,0,1)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+    } else {
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
+    }
+    sharpLayerCtx.fillStyle = grad;
+    sharpLayerCtx.fillRect(0, 0, w, h);
+    sharpLayerCtx.restore();
+  }
+
   function drawFrame(frameFloat, force) {
     if (!force && Math.abs(frameFloat - currentFrame) < 0.001) return;
 
@@ -169,9 +229,42 @@ if (canvas) {
       highImg && highImg.complete && highImg.naturalWidth > 0 && t > 0.001
     );
 
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const iw = lowImg.naturalWidth;
+    const ih = lowImg.naturalHeight;
+
+    // Portrait mobile/tablet path: dynamic framing so exploded parts & 4-phone
+    // scene stay 100% visible horizontally, with soft top/bottom feather into --bg.
+    if (cw < ch) {
+      const { visW, cx, cy } = getPortraitCamera(clamped);
+      const scale = Math.min((ch * 0.64) / ih, cw / (iw * visW));
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = Math.min(0, Math.max(cw - dw, cw * 0.5 - dw * cx));
+      const dy = Math.min(ch - dh, Math.max(0, ch * cy - dh * 0.5));
+
+      sharpLayerCtx.clearRect(0, 0, sharpLayer.width, sharpLayer.height);
+      sharpLayerCtx.globalAlpha = 1;
+      sharpLayerCtx.drawImage(lowImg, dx, dy, dw, dh);
+      if (canBlend) {
+        sharpLayerCtx.globalAlpha = t;
+        sharpLayerCtx.drawImage(highImg, dx, dy, dw, dh);
+        sharpLayerCtx.globalAlpha = 1;
+      }
+      featherVerticalLayer(dy, dh);
+
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(sharpLayer, 0, 0);
+
+      currentFrame = clamped;
+      return;
+    }
+
     const { dx, dw, dh } = computeFitHeight(lowImg);
 
-    // Fast path for <= 16:9 viewports (phones, tablets, most laptops):
+    // Fast path for landscape <= 16:9 viewports (most laptops & monitors):
     // frame already spans full width so blurred side-gap backdrop and
     // offscreen feathering are completely unnecessary.
     if (dx < 1) {
@@ -187,7 +280,7 @@ if (canvas) {
     }
 
     // Ultrawide path (> 16:9): ambient blurred side backdrop + feathered edges
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, cw, ch);
     ctx.globalAlpha = 1;
     drawAmbientBackdrop(lowImg);
 

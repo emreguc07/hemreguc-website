@@ -262,11 +262,9 @@ body.is-loading { overflow: hidden; height: 100vh; }
 @media (max-width: 720px) {
   .scrolly-text { padding: 0 20px; }
   .scrolly-text--bottom { bottom: 13%; }
-  /* Anchor side overlays near the bottom with a translucent dark surface so
-     white copy never collides with the bright white phone screen in final frames. */
   .scrolly-text--left {
     top: auto;
-    bottom: 7%;
+    bottom: 8%;
     transform: translateY(20px);
     text-align: center;
   }
@@ -276,13 +274,10 @@ body.is-loading { overflow: hidden; height: 100vh; }
   .scrolly-text--left .scrolly-text-inner {
     max-width: 100%;
     margin: 0 auto;
-    padding: 20px 22px;
-    border-radius: 18px;
-    background: rgba(10, 10, 12, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0 6px;
   }
   .scrolly-text--left p { margin-left: auto; margin-right: auto; }
-  .scrolly-cta { margin-top: 20px; }
+  .scrolly-cta { margin-top: 22px; }
 }
 
 /* ---------------------------------------------------------------------
