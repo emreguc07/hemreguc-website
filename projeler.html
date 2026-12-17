@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link rel="stylesheet" href="/css/style.css?v=14">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -173,31 +173,23 @@
           <div class="showcase__glow" aria-hidden="true"></div>
 
           <div class="device-wrap">
-            <div class="device-carousel">
-              <button type="button" class="device-peek device-peek--prev" id="peekPrev" aria-label="Önceki ekrana geç" tabindex="-1">
-                <img src="/assets/screenshots/yakorra-paylas-02-story.webp" alt="">
-              </button>
-
-              <div class="device-tilt" id="deviceTilt">
-                <div class="device" id="inlinePhone" aria-label="Yakorra uygulama ekranı">
-                  <div class="device__screen" id="inlineScreen">
-                    <div class="ss-modal__frame">
-                      <img src="/assets/screenshots/yakorra-01-acilis.webp" alt="Yakorra — Düşler Kapısı">
-                      <div class="ss-modal__frame-scrim"></div>
+            <div class="device-deck" id="deviceDeck" aria-label="Yakorra uygulama ekranları karuseli">
+              <!-- Initial SSR card (hydrated into 12-card 3D deck by script.js) -->
+              <div class="stage-card" data-pos="0" data-index="0">
+                <div class="device-tilt">
+                  <div class="device">
+                    <div class="device__screen">
+                      <img src="/assets/screenshots/yakorra-01-acilis.webp" alt="Yakorra — Düşler Kapısı" class="device__img">
                     </div>
+                    <div class="device__glare" aria-hidden="true"></div>
+                    <button type="button" class="device__expand" aria-label="Ekran görüntüsünü tam ekran büyüt">
+                      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
                   </div>
-                  <div class="device__glare" aria-hidden="true"></div>
-                  <button type="button" class="device__expand" id="ssTrigger" aria-label="Ekran görüntüsünü tam ekran büyüt">
-                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </button>
                 </div>
               </div>
-
-              <button type="button" class="device-peek device-peek--next" id="peekNext" aria-label="Sonraki ekrana geç" tabindex="-1">
-                <img src="/assets/screenshots/yakorra-splash-01.webp" alt="">
-              </button>
             </div>
 
             <div class="device-meta">
@@ -274,6 +266,6 @@
   </div>
 </div>
 
-<script src="/js/script.js?v=11"></script>
+<script src="/js/script.js?v=14"></script>
 </body>
 </html>

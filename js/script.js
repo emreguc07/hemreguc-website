@@ -660,14 +660,8 @@ const ssPhone = document.getElementById('ssPhone');
 
 const yakorraShowcase = document.getElementById('yakorraShowcase');
 const showcaseStage = document.getElementById('showcaseStage');
-const deviceTilt = document.getElementById('deviceTilt');
-const peekPrevBtn = document.getElementById('peekPrev');
-const peekNextBtn = document.getElementById('peekNext');
-const peekPrevImg = peekPrevBtn?.querySelector('img') || null;
-const peekNextImg = peekNextBtn?.querySelector('img') || null;
+const deviceDeck = document.getElementById('deviceDeck');
 
-const inlinePhone = document.getElementById('inlinePhone');
-const inlineScreen = document.getElementById('inlineScreen');
 const inlineMeta = document.querySelector('.device-meta');
 const inlineTitle = document.getElementById('inlineTitle');
 const inlineDesc = document.getElementById('inlineDesc');
@@ -719,13 +713,12 @@ function ssAnimatePush(container, oldFrame, newFrame, direction, onDone) {
   }, 520);
 }
 
-// ---- Inline showcase controller ----
+// ---- 3D Spatial Phone Deck controller ----
 let inlineIndex = 0;
-let inlineCurrentFrame = inlineScreen?.querySelector('.ss-modal__frame') || null;
-let inlineAnimating = false;
-let inlineAnimTimer = null;
 let inlineRenderedGroup = -1;
 let inlineMetaTimer = null;
+let stageCards = [];
+let activeTiltEl = null;
 
 // Auto-advance timer (pauses cleanly on hover, touch, focus, or fullscreen modal)
 const AUTO_INTERVAL_MS = 5200;
@@ -739,13 +732,13 @@ function resetChapterProgress() {
   if (autoPausedByHover || autoPausedByModal) return;
   const activeBtn = chapterButtons.find((btn) => btn.classList.contains('is-active'));
   if (!activeBtn) return;
-  activeBtn.offsetWidth; // restart CSS progress animation cleanly
+  activeBtn.offsetWidth;
   activeBtn.classList.add('is-progressing');
 }
 
 function scheduleAutoAdvance() {
   clearTimeout(autoTimer);
-  if (!inlineScreen || autoPausedByHover || autoPausedByModal) {
+  if (!deviceDeck || autoPausedByHover || autoPausedByModal) {
     yakorraShowcase?.classList.add('is-paused');
     return;
   }
@@ -764,6 +757,94 @@ function pauseAutoTemporarily(ms) {
   autoResumeTimer = setTimeout(() => {
     scheduleAutoAdvance();
   }, ms);
+}
+
+function getRelativeSlot(cardIdx, activeIdx) {
+  const n = YAKORRA_SCREENS.length;
+  let d = (cardIdx - activeIdx + n) % n;
+  if (d > n / 2) d -= n;
+  if (d <= -2) return -2;
+  if (d >= 2) return 2;
+  return d;
+}
+
+function buildStageDeck() {
+  if (!deviceDeck) return;
+  deviceDeck.innerHTML = '';
+  stageCards = YAKORRA_SCREENS.map((screen, i) => {
+    const card = document.createElement('div');
+    card.className = 'stage-card is-instant';
+    card.dataset.index = String(i);
+    card.dataset.pos = String(getRelativeSlot(i, 0));
+
+    card.innerHTML = `
+      <div class="device-tilt">
+        <div class="device">
+          <div class="device__screen">
+            <img src="${screen.src}" alt="Yakorra — ${screen.caption}" class="device__img">
+          </div>
+          <div class="device__glare" aria-hidden="true"></div>
+          <button type="button" class="device__expand" aria-label="Ekran görüntüsünü tam ekran büyüt">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      const pos = Number(card.dataset.pos);
+      if (pos === -1 || pos === 1) {
+        inlineShow(i, pos);
+      }
+    });
+
+    const expandBtn = card.querySelector('.device__expand');
+    expandBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      ssOpen(i, expandBtn);
+    });
+
+    deviceDeck.appendChild(card);
+    return card;
+  });
+
+  // Remove initial instant lock after first paint so subsequent moves glide in 3D
+  requestAnimationFrame(() => {
+    stageCards.forEach((c) => c.classList.remove('is-instant'));
+  });
+  activeTiltEl = stageCards[0]?.querySelector('.device-tilt') || null;
+}
+
+function inlineSyncDeck(activeIdx, instant) {
+  const prevTilt = activeTiltEl;
+  const wrappedCards = [];
+
+  stageCards.forEach((card, i) => {
+    const oldPos = Number(card.dataset.pos);
+    const newPos = getRelativeSlot(i, activeIdx);
+    const hiddenWrap = Math.abs(oldPos) === 2 && Math.abs(newPos) === 2 && oldPos !== newPos;
+
+    if (instant || hiddenWrap) {
+      card.classList.add('is-instant');
+      wrappedCards.push(card);
+    }
+    card.dataset.pos = String(newPos);
+    card.setAttribute('aria-hidden', newPos === 0 ? 'false' : 'true');
+  });
+
+  if (wrappedCards.length) {
+    deviceDeck.offsetWidth; // commit silent off-stage repositioning
+    requestAnimationFrame(() => {
+      wrappedCards.forEach((c) => c.classList.remove('is-instant'));
+    });
+  }
+
+  activeTiltEl = stageCards[activeIdx]?.querySelector('.device-tilt') || null;
+  if (prevTilt && prevTilt !== activeTiltEl) {
+    prevTilt.style.transform = '';
+  }
 }
 
 function inlineSyncSubDots(screen) {
@@ -798,14 +879,6 @@ function inlineSyncSubDots(screen) {
   });
 }
 
-function inlineSyncPeeks(index) {
-  const n = YAKORRA_SCREENS.length;
-  const prevScreen = YAKORRA_SCREENS[(index - 1 + n) % n];
-  const nextScreen = YAKORRA_SCREENS[(index + 1) % n];
-  if (peekPrevImg) peekPrevImg.src = prevScreen.src;
-  if (peekNextImg) peekNextImg.src = nextScreen.src;
-}
-
 function inlineSyncUI(index, animateMeta) {
   const screen = YAKORRA_SCREENS[index];
   if (animateMeta && inlineMeta) {
@@ -825,7 +898,6 @@ function inlineSyncUI(index, animateMeta) {
     inlineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(YAKORRA_SCREENS.length).padStart(2, '0')}`;
   }
   inlineSyncSubDots(screen);
-  inlineSyncPeeks(index);
 
   chapterButtons.forEach((btn) => {
     const active = Number(btn.dataset.group) === screen.groupIdx;
@@ -840,35 +912,13 @@ function inlineSyncUI(index, animateMeta) {
 }
 
 function inlineShow(index, direction, fromAuto) {
-  if (!inlineScreen) return;
+  if (!deviceDeck) return;
   const newIndex = (index + YAKORRA_SCREENS.length) % YAKORRA_SCREENS.length;
-  if (newIndex === inlineIndex && inlineCurrentFrame) return;
+  if (newIndex === inlineIndex && stageCards.length) return;
 
-  if (inlineAnimating) {
-    clearTimeout(inlineAnimTimer);
-    inlineAnimating = false;
-    inlineScreen.innerHTML = '';
-    if (inlineCurrentFrame) inlineScreen.appendChild(inlineCurrentFrame);
-  }
-
-  const dir = direction || (newIndex > inlineIndex ? 1 : -1);
-  const screen = YAKORRA_SCREENS[newIndex];
-  const oldFrame = inlineCurrentFrame;
   inlineIndex = newIndex;
-  inlineSyncUI(inlineIndex, Boolean(oldFrame && direction));
-
-  const newFrame = ssMakeFrame(screen);
-  if (!oldFrame || !direction) {
-    inlineScreen.innerHTML = '';
-    inlineScreen.appendChild(newFrame);
-    inlineCurrentFrame = newFrame;
-  } else {
-    inlineAnimating = true;
-    inlineAnimTimer = ssAnimatePush(inlineScreen, oldFrame, newFrame, dir, () => {
-      inlineCurrentFrame = newFrame;
-      inlineAnimating = false;
-    });
-  }
+  inlineSyncDeck(inlineIndex, direction === 0);
+  inlineSyncUI(inlineIndex, direction !== 0);
 
   if (fromAuto) {
     scheduleAutoAdvance();
@@ -892,8 +942,9 @@ function inlineSelectGroup(groupIdx) {
   inlineShow(start, start >= inlineIndex ? 1 : -1);
 }
 
-if (inlineScreen) {
+if (deviceDeck) {
   ssPreloadAll();
+  buildStageDeck();
   inlineSyncUI(0, false);
   scheduleAutoAdvance();
 
@@ -907,16 +958,14 @@ if (inlineScreen) {
 
   document.getElementById('inlinePrev')?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
   document.getElementById('inlineNext')?.addEventListener('click', () => inlineShow(inlineIndex + 1, 1));
-  peekPrevBtn?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
-  peekNextBtn?.addEventListener('click', () => inlineShow(inlineIndex + 1, 1));
 
-  // Direct thumb swipe on inline mobile phone
+  // Direct thumb swipe on the 3D phone deck
   let inlineTouchX = null;
-  inlinePhone?.addEventListener('touchstart', (e) => {
+  deviceDeck.addEventListener('touchstart', (e) => {
     inlineTouchX = e.touches[0].clientX;
     pauseAutoTemporarily(8000);
   }, { passive: true });
-  inlinePhone?.addEventListener('touchend', (e) => {
+  deviceDeck.addEventListener('touchend', (e) => {
     if (inlineTouchX === null) return;
     const dx = e.changedTouches[0].clientX - inlineTouchX;
     if (Math.abs(dx) > 36) {
@@ -927,7 +976,7 @@ if (inlineScreen) {
 
   // Desktop cursor moonlight spotlight + smooth 3D titanium phone tilt & glare
   const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-  if (hasFinePointer && yakorraShowcase && deviceTilt) {
+  if (hasFinePointer && yakorraShowcase) {
     let targetRx = 0;
     let targetRy = 0;
     let curRx = 0;
@@ -938,12 +987,14 @@ if (inlineScreen) {
     const runTilt = () => {
       curRx += (targetRx - curRx) * 0.12;
       curRy += (targetRy - curRy) * 0.12;
-      deviceTilt.style.transform = `rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg)`;
+      if (activeTiltEl) {
+        activeTiltEl.style.transform = `rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg)`;
+      }
 
       if (pointerActive || Math.abs(targetRx - curRx) > 0.02 || Math.abs(targetRy - curRy) > 0.02) {
         tiltRaf = requestAnimationFrame(runTilt);
       } else {
-        deviceTilt.style.transform = '';
+        if (activeTiltEl) activeTiltEl.style.transform = '';
         yakorraShowcase.classList.remove('is-tilting');
         tiltRaf = null;
       }
@@ -1101,8 +1152,8 @@ function ssClose() {
   ssModal.classList.remove('is-open');
   ssModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  // Sync inline phone to whichever screen the user finished viewing in fullscreen
-  if (inlineScreen && ssIndex >= 0 && ssIndex !== inlineIndex) {
+  // Sync 3D phone deck to whichever screen the user finished viewing in fullscreen
+  if (deviceDeck && ssIndex >= 0 && ssIndex !== inlineIndex) {
     inlineShow(ssIndex, 0);
   }
   autoPausedByModal = false;
@@ -1112,10 +1163,7 @@ function ssClose() {
   }
 }
 
-const ssTrigger = document.getElementById('ssTrigger');
 const ssTriggerBtn = document.getElementById('ssTriggerBtn');
-
-ssTrigger?.addEventListener('click', () => ssOpen(inlineIndex, ssTrigger));
 ssTriggerBtn?.addEventListener('click', () => ssOpen(inlineIndex, ssTriggerBtn));
 
 ssModalClose?.addEventListener('click', ssClose);
