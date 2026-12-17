@@ -17,7 +17,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
 
 body {
   margin: 0;
@@ -64,29 +67,14 @@ button:focus-visible,
   top: 16px;
 }
 
-/* Respect OS reduced-motion preference across motion-heavy and decorative effects */
+/* Scoped reduced-motion rule: keep small UI transitions and Yakorra card/gallery
+   animations working even when Windows OS animation effects are turned off. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scrolly-text,
-  #canvas,
-  .reveal,
-  .scroll-cue,
-  .scroll-cue__chevron,
-  .preloader-logo,
-  .feature-project::before,
-  .feature-project__visual::before,
-  .feature-project__visual::after,
-  .feature-project__sweep,
-  .feature-project__icon,
-  .ss-modal__note,
-  .ss-modal__frame,
-  .ss-modal__frame-scrim {
-    animation: none !important;
+  #canvas {
+    animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -148,7 +136,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
   top: 0;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
   background: var(--bg);
 }
@@ -291,8 +278,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
     margin: 0 auto;
     padding: 20px 22px;
     border-radius: 18px;
-    background: linear-gradient(180deg, rgba(10, 10, 12, 0.64), rgba(10, 10, 12, 0.88));
-    backdrop-filter: blur(12px);
+    background: rgba(10, 10, 12, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.12);
   }
   .scrolly-text--left p { margin-left: auto; margin-right: auto; }
@@ -335,7 +321,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .site-header--transparent {
   background: transparent;
   backdrop-filter: none;
-  border-bottom-color: transparent;
+  border-bottom: none;
 }
 .site-header--transparent .brand-mark {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
@@ -1403,15 +1389,21 @@ body.is-loading { overflow: hidden; height: 100vh; }
     left: 0;
     right: 0;
     background: rgba(10, 10, 12, 0.97);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
     flex-direction: column;
     gap: 0;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-height 0.3s ease, visibility 0.3s ease, border-color 0.3s ease;
   }
-  .nav-links.open { max-height: 360px; }
+  .nav-links.open {
+    max-height: 360px;
+    border-bottom-color: var(--border);
+    visibility: visible;
+    pointer-events: auto;
+  }
   .nav-links li { border-top: 1px solid var(--border); }
   .nav-links a { display: block; padding: 18px 24px; }
   .nav-indicator { display: none; }

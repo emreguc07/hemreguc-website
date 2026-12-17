@@ -4,14 +4,6 @@
 // Pure vanilla HTML5 Canvas + rAF, no dependencies.
 // ---------------------------------------------------------------------------
 
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-let prefersReducedMotion = motionQuery.matches;
-if (motionQuery.addEventListener) {
-  motionQuery.addEventListener('change', (e) => {
-    prefersReducedMotion = e.matches;
-  });
-}
-
 const TOTAL_FRAMES = 130;
 const FRAME_PATH = (i) => `/assets/hero-frame-${String(i).padStart(3, '0')}.webp`;
 
@@ -32,6 +24,7 @@ if (canvas) {
   const textSections = Array.from(document.querySelectorAll('.scrolly-text'));
 
   const images = new Array(TOTAL_FRAMES);
+  let loadedCount = 0;
   let currentFrame = -1;
   let targetFrame = 0;
   let displayFrame = 0;
@@ -39,76 +32,33 @@ if (canvas) {
   let rafId = null;
 
   const EASE = 0.12;
-  const PRELOADER_TIMEOUT_MS = 3500;
-  const BG_CONCURRENCY = 6;
+  const PRELOADER_TIMEOUT_MS = 10000;
 
-  // Build priority keyframe list (first 8 frames + evenly spaced keyframes
-  // across the full sequence) so the page unlocks rapidly instead of blocking
-  // on all 130 2560x1440 frames (~7 MB) upfront.
-  const prioritySet = new Set();
-  for (let i = 0; i < 8; i++) prioritySet.add(i);
-  for (let i = 8; i < TOTAL_FRAMES; i += 8) prioritySet.add(i);
-  prioritySet.add(TOTAL_FRAMES - 1);
-
-  const priorityIndices = Array.from(prioritySet).sort((a, b) => a - b);
-  const backgroundIndices = [];
-  for (let i = 0; i < TOTAL_FRAMES; i++) {
-    if (!prioritySet.has(i)) backgroundIndices.push(i);
-  }
-
-  function loadSingleFrame(idx) {
-    return new Promise((resolve) => {
-      if (images[idx]) {
-        resolve(images[idx]);
-        return;
-      }
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => {
-        if (idx === 0 && currentFrame === -1) {
-          drawFrame(displayFrame, true);
-        }
-        resolve(img);
-      };
-      img.onerror = () => resolve(null);
-      img.src = FRAME_PATH(idx + 1);
-      images[idx] = img;
-    });
-  }
-
-  function preloadPriorityFrames() {
-    let done = 0;
-    const total = priorityIndices.length;
-
+  // Preload all 130 frames up front before revealing the hero so scrolling on
+  // desktop & mobile never competes with background decoding or skips frames.
+  // A safety timeout ensures the preloader never freezes on stalled networks.
+  function preloadFrames() {
     const loadAll = new Promise((resolve) => {
-      // Load frame 0 immediately with top priority
-      priorityIndices.forEach((idx) => {
-        loadSingleFrame(idx).then(() => {
-          done++;
-          const pct = Math.min(100, Math.round((done / total) * 100));
+      for (let i = 1; i <= TOTAL_FRAMES; i++) {
+        const idx = i - 1;
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
           if (preloaderCount) preloaderCount.textContent = `${pct}%`;
           if (preloaderFill) preloaderFill.style.width = `${pct}%`;
-          if (done === total) resolve();
-        });
-      });
+          if (idx === 0 && currentFrame === -1) {
+            drawFrame(displayFrame, true);
+          }
+          if (loadedCount === TOTAL_FRAMES) resolve();
+        };
+        img.src = FRAME_PATH(i);
+        images[idx] = img;
+      }
     });
 
-    // Never trap the user on the preloader if a single frame stalls on slow networks
     const timeout = new Promise((resolve) => setTimeout(resolve, PRELOADER_TIMEOUT_MS));
     return Promise.race([loadAll, timeout]);
-  }
-
-  function preloadRemainingFrames() {
-    let cursor = 0;
-    const runWorker = async () => {
-      while (cursor < backgroundIndices.length) {
-        const idx = backgroundIndices[cursor++];
-        await loadSingleFrame(idx);
-      }
-    };
-    const workers = [];
-    for (let i = 0; i < BG_CONCURRENCY; i++) workers.push(runWorker());
-    return Promise.all(workers);
   }
 
   // Find the requested loaded frame, or fall back to the nearest loaded
@@ -275,16 +225,9 @@ if (canvas) {
     }
   }
 
-  // On-demand render loop: runs only while catching up to scroll target,
-  // stopping completely at rest so idle pages consume zero CPU/battery.
+  // On-demand render loop: eases displayFrame toward targetFrame smoothly
+  // during scrolling and stops once settled so idle pages cost zero CPU/battery.
   function renderLoop() {
-    if (prefersReducedMotion) {
-      displayFrame = targetFrame;
-      drawFrame(displayFrame, true);
-      rafId = null;
-      return;
-    }
-
     const diff = targetFrame - displayFrame;
     if (Math.abs(diff) > 0.01) {
       displayFrame += diff * EASE;
@@ -322,7 +265,7 @@ if (canvas) {
     document.body.classList.add('is-loading');
     resizeCanvas();
 
-    await preloadPriorityFrames();
+    await preloadFrames();
     ready = true;
 
     drawFrame(0, true);
@@ -333,9 +276,6 @@ if (canvas) {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', resizeCanvas);
-
-    // Load remaining intermediate frames smoothly in the background
-    preloadRemainingFrames();
   })();
 }
 
@@ -401,7 +341,7 @@ if (document.fonts && document.fonts.ready) {
 // Scroll reveal for content sections
 const revealTargets = document.querySelectorAll('.reveal');
 if (revealTargets.length) {
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window)) {
     revealTargets.forEach((el) => el.classList.add('in-view'));
   } else {
     const revealObserver = new IntersectionObserver(
@@ -599,13 +539,9 @@ function ssRenderNote(container, side, text) {
   }
   container.appendChild(note);
 
-  if (prefersReducedMotion) {
-    note.classList.add('is-visible');
-  } else {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => note.classList.add('is-visible'));
-    });
-  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => note.classList.add('is-visible'));
+  });
 }
 
 function ssShow(index, direction) {
@@ -625,7 +561,7 @@ function ssShow(index, direction) {
 
   const newFrame = ssMakeFrame(screen);
 
-  if (!direction || !ssCurrentFrame || prefersReducedMotion) {
+  if (!direction || !ssCurrentFrame) {
     ssScreen.innerHTML = '';
     ssScreen.appendChild(newFrame);
     ssCurrentFrame = newFrame;
