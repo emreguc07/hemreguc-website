@@ -602,7 +602,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 .showcase__header,
-.showcase__badge,
 .showcase__title-row,
 .showcase__desc,
 .showcase__chapters,
@@ -628,63 +627,13 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .showcase.in-view .showcase__actions { opacity: 1; transform: none; transition-delay: 0.34s; }
 .showcase.in-view .device-wrap { opacity: 1; transform: none; transition-delay: 0.14s; }
 
-.showcase__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #c7ccd6;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
-
-.showcase__badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
-  animation: badgePulse 2.8s ease-in-out infinite;
-}
-
-@keyframes badgePulse {
-  0%, 100% { opacity: 0.65; transform: scale(0.92); }
-  50%      { opacity: 1; transform: scale(1.18); }
-}
-
 .showcase__title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin: 18px 0 16px;
+  margin: 0 0 16px;
   max-width: 470px;
 }
 
 .showcase__title-group {
   min-width: 0;
-}
-
-.showcase__emblem {
-  flex: none;
-  width: 112px;
-  height: auto;
-  display: block;
-  animation: emblemBreathe 5.5s ease-in-out infinite;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.showcase__emblem:hover {
-  transform: scale(1.06) rotate(-3deg);
-}
-
-@keyframes emblemBreathe {
-  0%, 100% { filter: drop-shadow(0 6px 20px rgba(167, 139, 250, 0.28)); }
-  50%      { filter: drop-shadow(0 10px 34px rgba(196, 181, 253, 0.56)); }
 }
 
 .showcase__title {
@@ -897,17 +846,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
   background: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
-}
-
-.showcase__legal {
-  color: #8b909e;
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.showcase__legal:hover {
-  color: var(--heading);
 }
 
 /* Right stage — quiet atmospheric glow + 3D sculpted titanium carousel */
@@ -1413,7 +1351,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
     transition: none;
   }
   .showcase__desc,
-  .showcase__badge,
   .showcase__actions {
     transform: translate3d(0, 0, 1px);
   }
@@ -1441,11 +1378,8 @@ body.is-loading { overflow: hidden; height: 100vh; }
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
-  .showcase__badge {
-    order: 4;
-  }
   .showcase__actions {
-    order: 5;
+    order: 4;
     width: 100%;
     justify-content: center;
     padding-top: 4px;
