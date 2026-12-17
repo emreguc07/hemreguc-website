@@ -658,8 +658,17 @@ const ssCaption = document.getElementById('ssCaption');
 const ssDots = document.getElementById('ssDots');
 const ssPhone = document.getElementById('ssPhone');
 
+const yakorraShowcase = document.getElementById('yakorraShowcase');
+const showcaseStage = document.getElementById('showcaseStage');
+const deviceTilt = document.getElementById('deviceTilt');
+const peekPrevBtn = document.getElementById('peekPrev');
+const peekNextBtn = document.getElementById('peekNext');
+const peekPrevImg = peekPrevBtn?.querySelector('img') || null;
+const peekNextImg = peekNextBtn?.querySelector('img') || null;
+
 const inlinePhone = document.getElementById('inlinePhone');
 const inlineScreen = document.getElementById('inlineScreen');
+const inlineMeta = document.querySelector('.device-meta');
 const inlineTitle = document.getElementById('inlineTitle');
 const inlineDesc = document.getElementById('inlineDesc');
 const inlineSubDots = document.getElementById('inlineSubDots');
@@ -716,6 +725,46 @@ let inlineCurrentFrame = inlineScreen?.querySelector('.ss-modal__frame') || null
 let inlineAnimating = false;
 let inlineAnimTimer = null;
 let inlineRenderedGroup = -1;
+let inlineMetaTimer = null;
+
+// Auto-advance timer (pauses cleanly on hover, touch, focus, or fullscreen modal)
+const AUTO_INTERVAL_MS = 5200;
+let autoTimer = null;
+let autoResumeTimer = null;
+let autoPausedByHover = false;
+let autoPausedByModal = false;
+
+function resetChapterProgress() {
+  chapterButtons.forEach((btn) => btn.classList.remove('is-progressing'));
+  if (autoPausedByHover || autoPausedByModal) return;
+  const activeBtn = chapterButtons.find((btn) => btn.classList.contains('is-active'));
+  if (!activeBtn) return;
+  activeBtn.offsetWidth; // restart CSS progress animation cleanly
+  activeBtn.classList.add('is-progressing');
+}
+
+function scheduleAutoAdvance() {
+  clearTimeout(autoTimer);
+  if (!inlineScreen || autoPausedByHover || autoPausedByModal) {
+    yakorraShowcase?.classList.add('is-paused');
+    return;
+  }
+  yakorraShowcase?.classList.remove('is-paused');
+  resetChapterProgress();
+  autoTimer = setTimeout(() => {
+    inlineShow(inlineIndex + 1, 1, true);
+  }, AUTO_INTERVAL_MS);
+}
+
+function pauseAutoTemporarily(ms) {
+  clearTimeout(autoTimer);
+  clearTimeout(autoResumeTimer);
+  yakorraShowcase?.classList.add('is-paused');
+  chapterButtons.forEach((btn) => btn.classList.remove('is-progressing'));
+  autoResumeTimer = setTimeout(() => {
+    scheduleAutoAdvance();
+  }, ms);
+}
 
 function inlineSyncSubDots(screen) {
   if (!inlineSubDots) return;
@@ -749,14 +798,34 @@ function inlineSyncSubDots(screen) {
   });
 }
 
-function inlineSyncUI(index) {
+function inlineSyncPeeks(index) {
+  const n = YAKORRA_SCREENS.length;
+  const prevScreen = YAKORRA_SCREENS[(index - 1 + n) % n];
+  const nextScreen = YAKORRA_SCREENS[(index + 1) % n];
+  if (peekPrevImg) peekPrevImg.src = prevScreen.src;
+  if (peekNextImg) peekNextImg.src = nextScreen.src;
+}
+
+function inlineSyncUI(index, animateMeta) {
   const screen = YAKORRA_SCREENS[index];
-  if (inlineTitle) inlineTitle.textContent = screen.caption;
-  if (inlineDesc) inlineDesc.textContent = screen.summary;
+  if (animateMeta && inlineMeta) {
+    clearTimeout(inlineMetaTimer);
+    inlineMeta.classList.add('is-swapping');
+    inlineMetaTimer = setTimeout(() => {
+      if (inlineTitle) inlineTitle.textContent = screen.caption;
+      if (inlineDesc) inlineDesc.textContent = screen.summary;
+      inlineMeta.classList.remove('is-swapping');
+    }, 110);
+  } else {
+    if (inlineTitle) inlineTitle.textContent = screen.caption;
+    if (inlineDesc) inlineDesc.textContent = screen.summary;
+  }
+
   if (inlineCounter) {
     inlineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(YAKORRA_SCREENS.length).padStart(2, '0')}`;
   }
   inlineSyncSubDots(screen);
+  inlineSyncPeeks(index);
 
   chapterButtons.forEach((btn) => {
     const active = Number(btn.dataset.group) === screen.groupIdx;
@@ -770,7 +839,7 @@ function inlineSyncUI(index) {
   });
 }
 
-function inlineShow(index, direction) {
+function inlineShow(index, direction, fromAuto) {
   if (!inlineScreen) return;
   const newIndex = (index + YAKORRA_SCREENS.length) % YAKORRA_SCREENS.length;
   if (newIndex === inlineIndex && inlineCurrentFrame) return;
@@ -786,21 +855,26 @@ function inlineShow(index, direction) {
   const screen = YAKORRA_SCREENS[newIndex];
   const oldFrame = inlineCurrentFrame;
   inlineIndex = newIndex;
-  inlineSyncUI(inlineIndex);
+  inlineSyncUI(inlineIndex, Boolean(oldFrame && direction));
 
   const newFrame = ssMakeFrame(screen);
   if (!oldFrame || !direction) {
     inlineScreen.innerHTML = '';
     inlineScreen.appendChild(newFrame);
     inlineCurrentFrame = newFrame;
-    return;
+  } else {
+    inlineAnimating = true;
+    inlineAnimTimer = ssAnimatePush(inlineScreen, oldFrame, newFrame, dir, () => {
+      inlineCurrentFrame = newFrame;
+      inlineAnimating = false;
+    });
   }
 
-  inlineAnimating = true;
-  inlineAnimTimer = ssAnimatePush(inlineScreen, oldFrame, newFrame, dir, () => {
-    inlineCurrentFrame = newFrame;
-    inlineAnimating = false;
-  });
+  if (fromAuto) {
+    scheduleAutoAdvance();
+  } else {
+    pauseAutoTemporarily(7500);
+  }
 }
 
 function inlineSelectGroup(groupIdx) {
@@ -808,7 +882,6 @@ function inlineSelectGroup(groupIdx) {
   if (typeof start !== 'number') return;
   const curGroup = YAKORRA_SCREENS[inlineIndex].groupIdx;
   if (curGroup === groupIdx) {
-    // Clicking the active multi-screen group advances cleanly to its next screen
     const groupSize = YAKORRA_GROUPS[groupIdx].screens.length;
     if (groupSize > 1) {
       const nextSub = (YAKORRA_SCREENS[inlineIndex].subIdx + 1) % groupSize;
@@ -821,7 +894,8 @@ function inlineSelectGroup(groupIdx) {
 
 if (inlineScreen) {
   ssPreloadAll();
-  inlineSyncUI(0);
+  inlineSyncUI(0, false);
+  scheduleAutoAdvance();
 
   chapterButtons.forEach((btn) => {
     btn.addEventListener('click', () => inlineSelectGroup(Number(btn.dataset.group)));
@@ -833,11 +907,14 @@ if (inlineScreen) {
 
   document.getElementById('inlinePrev')?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
   document.getElementById('inlineNext')?.addEventListener('click', () => inlineShow(inlineIndex + 1, 1));
+  peekPrevBtn?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
+  peekNextBtn?.addEventListener('click', () => inlineShow(inlineIndex + 1, 1));
 
   // Direct thumb swipe on inline mobile phone
   let inlineTouchX = null;
   inlinePhone?.addEventListener('touchstart', (e) => {
     inlineTouchX = e.touches[0].clientX;
+    pauseAutoTemporarily(8000);
   }, { passive: true });
   inlinePhone?.addEventListener('touchend', (e) => {
     if (inlineTouchX === null) return;
@@ -847,6 +924,68 @@ if (inlineScreen) {
     }
     inlineTouchX = null;
   });
+
+  // Desktop cursor moonlight spotlight + smooth 3D titanium phone tilt & glare
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (hasFinePointer && yakorraShowcase && deviceTilt) {
+    let targetRx = 0;
+    let targetRy = 0;
+    let curRx = 0;
+    let curRy = 0;
+    let tiltRaf = null;
+    let pointerActive = false;
+
+    const runTilt = () => {
+      curRx += (targetRx - curRx) * 0.12;
+      curRy += (targetRy - curRy) * 0.12;
+      deviceTilt.style.transform = `rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg)`;
+
+      if (pointerActive || Math.abs(targetRx - curRx) > 0.02 || Math.abs(targetRy - curRy) > 0.02) {
+        tiltRaf = requestAnimationFrame(runTilt);
+      } else {
+        deviceTilt.style.transform = '';
+        yakorraShowcase.classList.remove('is-tilting');
+        tiltRaf = null;
+      }
+    };
+
+    yakorraShowcase.addEventListener('mouseenter', () => {
+      autoPausedByHover = true;
+      clearTimeout(autoTimer);
+      yakorraShowcase.classList.add('is-hovered', 'is-paused');
+    });
+
+    yakorraShowcase.addEventListener('mousemove', (e) => {
+      const rect = yakorraShowcase.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      yakorraShowcase.style.setProperty('--mx', `${px.toFixed(1)}%`);
+      yakorraShowcase.style.setProperty('--my', `${py.toFixed(1)}%`);
+
+      if (showcaseStage) {
+        const sRect = showcaseStage.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - sRect.left) / sRect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - sRect.top) / sRect.height) * 2 - 1));
+        targetRy = nx * 7.5;
+        targetRx = -ny * 5.5;
+        yakorraShowcase.style.setProperty('--gx', `${(50 + nx * 38).toFixed(1)}%`);
+        yakorraShowcase.style.setProperty('--gy', `${(35 + ny * 35).toFixed(1)}%`);
+        pointerActive = true;
+        yakorraShowcase.classList.add('is-tilting');
+        if (tiltRaf === null) tiltRaf = requestAnimationFrame(runTilt);
+      }
+    });
+
+    yakorraShowcase.addEventListener('mouseleave', () => {
+      pointerActive = false;
+      targetRx = 0;
+      targetRy = 0;
+      yakorraShowcase.classList.remove('is-hovered');
+      autoPausedByHover = false;
+      scheduleAutoAdvance();
+      if (tiltRaf === null) tiltRaf = requestAnimationFrame(runTilt);
+    });
+  }
 }
 
 // ---- Fullscreen modal gallery controller ----
@@ -938,6 +1077,9 @@ function ssGetFocusable() {
 
 function ssOpen(startIndex, triggerEl) {
   if (!ssModal) return;
+  autoPausedByModal = true;
+  clearTimeout(autoTimer);
+  yakorraShowcase?.classList.add('is-paused');
   ssLastTrigger = triggerEl || document.activeElement;
   ssPreloadAll();
   ssBuildDots();
@@ -963,6 +1105,8 @@ function ssClose() {
   if (inlineScreen && ssIndex >= 0 && ssIndex !== inlineIndex) {
     inlineShow(ssIndex, 0);
   }
+  autoPausedByModal = false;
+  scheduleAutoAdvance();
   if (ssLastTrigger && typeof ssLastTrigger.focus === 'function') {
     ssLastTrigger.focus();
   }
