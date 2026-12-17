@@ -1245,7 +1245,9 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .ss-modal__stage {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 22px;
+  width: 100%;
   max-width: 100%;
 }
 
@@ -1280,6 +1282,8 @@ body.is-loading { overflow: hidden; height: 100vh; }
   flex-direction: column;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ss-modal__frame {
@@ -1316,7 +1320,10 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .ss-modal__dots {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2px;
+  max-width: 100%;
 }
 
 .ss-modal__dot {
@@ -1345,10 +1352,15 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 @media (max-width: 640px) {
-  .ss-modal__stage { gap: 8px; }
-  .ss-modal__nav { width: 40px; height: 40px; font-size: 18px; }
-  .device--modal { width: min(232px, 58vw, 34vh); border-radius: 34px; padding: 9px; }
+  .ss-modal { padding: 16px 10px; }
+  .ss-modal__stage { gap: 6px; }
+  .ss-modal__phone-wrap { flex: 1 1 auto; }
+  .ss-modal__nav { width: 36px; height: 36px; font-size: 18px; }
+  .device--modal { width: min(238px, 62vw, 35vh); border-radius: 34px; padding: 9px; margin: 0 auto; }
   .device--modal .device__screen { border-radius: 25px; }
+  .ss-modal__caption { font-size: 13px; padding: 0 4px; }
+  .ss-modal__dots { gap: 0; }
+  .ss-modal__dot { width: 18px; height: 24px; }
   .ss-modal__close { top: max(16px, env(safe-area-inset-top)); right: 16px; }
 }
 
