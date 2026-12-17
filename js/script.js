@@ -524,38 +524,130 @@ if (copyEmailBtn) {
 }
 
 // ---------------------------------------------------------------------------
-// Yakorra interactive inline showcase & fullscreen gallery (projeler.html)
+// Yakorra grouped interactive showcase & fullscreen gallery (projeler.html)
 // ---------------------------------------------------------------------------
-const YAKORRA_SCREENS = [
+const YAKORRA_GROUPS = [
   {
-    src: '/assets/screenshots/yakorra-03-gunlugum.webp',
-    caption: 'Rüya Günlüğün',
-    summary: 'Akıcı hikâye, üç farklı yorum ve o rüyaya özel bir görsel.',
-    noteLeft: 'Her rüya kendi kartında saklanır',
-    noteRight: 'Yapay zekâ görseli + üç ayrı yorum',
+    name: 'Açılış',
+    screens: [
+      {
+        src: '/assets/screenshots/yakorra-01-acilis.webp',
+        caption: 'Düşler Kapısı',
+        summary: 'Göz yormayan kozmik bir atmosferle rüyalarının dünyasına sakin bir giriş.',
+        noteLeft: 'Dün gece neredeydin?',
+        noteRight: 'Gece dostu, dingin bir karşılama',
+      },
+    ],
   },
   {
-    src: '/assets/screenshots/yakorra-02-anlat.webp',
-    caption: 'Rüyanı Anlat',
-    summary: 'Uyanır uyanmaz tek dokunuşla anlat, otomatik yazıya dökülsün.',
-    noteLeft: 'Sesli anlat, otomatik yazıya dökülsün',
-    noteRight: 'İstersen sadece yazarak da anlatabilirsin',
+    name: 'İlk Yolculuk',
+    screens: [
+      {
+        src: '/assets/screenshots/yakorra-splash-01.webp',
+        caption: 'Rüyanı Anlat',
+        summary: 'İlk cümlenden başlayarak rüyanı sesli ya da yazılı olarak anında yakala.',
+        noteLeft: 'Tanıtım · 1 / 5',
+        noteRight: 'Ses dalgalarıyla anında kayıt',
+      },
+      {
+        src: '/assets/screenshots/yakorra-splash-02.webp',
+        caption: 'Rüyalarını Görselleştir',
+        summary: 'Dün gece gözlerin kapalıydı — şimdi rüyan sana özel bir sahneye dönüşüyor.',
+        noteLeft: 'Tanıtım · 2 / 5',
+        noteRight: 'Her rüya için benzersiz görsel',
+      },
+      {
+        src: '/assets/screenshots/yakorra-splash-03.webp',
+        caption: 'Rüyan Ne Anlatıyor?',
+        summary: 'Yüzeyin altındaki sembolleri, duyguları ve anlamları birlikte çözümle.',
+        noteLeft: 'Tanıtım · 3 / 5',
+        noteRight: 'Derin bilinçaltı çözümlemesi',
+      },
+      {
+        src: '/assets/screenshots/yakorra-splash-04.webp',
+        caption: 'Rüya Günlüğün',
+        summary: 'Gözlerini açtığında aklında kalanlar, kişisel arşivinde kalıcı sayfalara dönüşür.',
+        noteLeft: 'Tanıtım · 4 / 5',
+        noteRight: 'Sadece sana özel rüya arşivi',
+      },
+      {
+        src: '/assets/screenshots/yakorra-splash-05.webp',
+        caption: 'Rüyaları Keşfet',
+        summary: 'Kim bilir, aynı yeri başka kim düşledi? Başkalarının dünyasını keşfet.',
+        noteLeft: 'Tanıtım · 5 / 5',
+        noteRight: 'Topluluk akışı, beğeni ve yorumlar',
+      },
+    ],
   },
   {
-    src: '/assets/screenshots/yakorra-04-dus-kuresi.webp',
-    caption: 'Düş Küresi',
-    summary: 'Diğer rüyacıların paylaşımlarını keşfet, dilersen anonim paylaş.',
-    noteLeft: 'Diğer rüyacıların paylaşımlarını keşfet',
-    noteRight: 'İstersen anonim bir rumuzla sen de paylaş',
+    name: 'Anlat & Çözümle',
+    screens: [
+      {
+        src: '/assets/screenshots/yakorra-ruya-01-anlat.webp',
+        caption: 'Rüyanı Anlat',
+        summary: 'Küreye dokunup sesli anlat ya da yazıyla kaydet; saniyeler içinde işlensin.',
+        noteLeft: 'Sesli ya da yazılı giriş',
+        noteRight: 'Tek dokunuşla anında transkripsiyon',
+      },
+      {
+        src: '/assets/screenshots/yakorra-ruya-02-gorsel.webp',
+        caption: 'AI Rüya Görseli',
+        summary: 'Anlattığın rüya, yalnızca o geceye özel bir sahneyle gözlerinin önünde canlanır.',
+        noteLeft: 'Rüya metnin hikâyeleşir',
+        noteRight: 'Anlattığın detaylara sadık AI sahnesi',
+      },
+      {
+        src: '/assets/screenshots/yakorra-ruya-03-analiz.webp',
+        caption: 'Bilinçaltı Analizi',
+        summary: 'Psikolojik (Freud & Jung), geleneksel tabir ve kozmik yol gösterici olmak üzere üç bakış.',
+        noteLeft: 'Üç farklı yorum perspektifi',
+        noteRight: 'Tek dokunuşla hikâye paylaşımı',
+      },
+      {
+        src: '/assets/screenshots/yakorra-ruya-04-soru.webp',
+        caption: 'Rüyana Soru Sor',
+        summary: 'Rüyandaki sembolleri ve önceki rüyalarınla bağlantıları doğrudan sorarak keşfet.',
+        noteLeft: 'Rüyanla etkileşimli sohbet',
+        noteRight: 'Önceki rüyalarla sembol bağlantıları',
+      },
+    ],
   },
   {
-    src: '/assets/screenshots/yakorra-01-splash.webp',
-    caption: 'Gece Dostu Karşılama',
-    summary: 'Göz yormayan, dingin ve odaklanmış bir arayüz deneyimi.',
-    noteLeft: "Yakorra'ya hoş geldin",
-    noteRight: 'Kozmik, sakin bir karşılama',
+    name: 'Keşfet & Paylaş',
+    screens: [
+      {
+        src: '/assets/screenshots/yakorra-paylas-01-kesfet.webp',
+        caption: 'Düş Küresi (Keşfet)',
+        summary: 'Tam ekran akışta diğer rüyacıların dünyasını gez, beğen ve yorum bırak.',
+        noteLeft: 'Tam ekran keşfet akışı',
+        noteRight: 'Anonim rumuzla topluluk paylaşımı',
+      },
+      {
+        src: '/assets/screenshots/yakorra-paylas-02-story.webp',
+        caption: 'Hikâye Olarak Paylaş',
+        summary: 'Rüyanın görselini ve kozmik mesajını tek dokunuşla Instagram veya WhatsApp hikâyene aktar.',
+        noteLeft: 'Özel tasarımlı hikâye kartı',
+        noteRight: 'Instagram & WhatsApp uyumlu',
+      },
+    ],
   },
 ];
+
+// Flatten groups into an indexed screen list while preserving group boundaries
+const YAKORRA_GROUP_STARTS = [];
+const YAKORRA_SCREENS = [];
+YAKORRA_GROUPS.forEach((group, groupIdx) => {
+  YAKORRA_GROUP_STARTS.push(YAKORRA_SCREENS.length);
+  group.screens.forEach((screen, subIdx) => {
+    YAKORRA_SCREENS.push({
+      ...screen,
+      groupIdx,
+      groupName: group.name,
+      groupSize: group.screens.length,
+      subIdx,
+    });
+  });
+});
 
 const ssModal = document.getElementById('ssModal');
 const ssModalClose = document.getElementById('ssModalClose');
@@ -568,8 +660,10 @@ const ssPhone = document.getElementById('ssPhone');
 
 const inlinePhone = document.getElementById('inlinePhone');
 const inlineScreen = document.getElementById('inlineScreen');
+const inlineTitle = document.getElementById('inlineTitle');
+const inlineDesc = document.getElementById('inlineDesc');
+const inlineSubDots = document.getElementById('inlineSubDots');
 const inlineCounter = document.getElementById('inlineCounter');
-const mobileSummary = document.getElementById('mobileSummary');
 const chapterButtons = Array.from(document.querySelectorAll('#showcaseChapters .chapter'));
 const mobilePillButtons = Array.from(document.querySelectorAll('#mobilePills .mobile-pill'));
 
@@ -621,22 +715,56 @@ let inlineIndex = 0;
 let inlineCurrentFrame = inlineScreen?.querySelector('.ss-modal__frame') || null;
 let inlineAnimating = false;
 let inlineAnimTimer = null;
+let inlineRenderedGroup = -1;
+
+function inlineSyncSubDots(screen) {
+  if (!inlineSubDots) return;
+  if (screen.groupSize <= 1) {
+    inlineSubDots.innerHTML = '';
+    inlineRenderedGroup = screen.groupIdx;
+    return;
+  }
+
+  if (inlineRenderedGroup !== screen.groupIdx) {
+    inlineSubDots.innerHTML = '';
+    const startIdx = YAKORRA_GROUP_STARTS[screen.groupIdx];
+    for (let i = 0; i < screen.groupSize; i++) {
+      const targetIdx = startIdx + i;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'device-subdot';
+      dot.setAttribute('aria-label', `${screen.groupName} — ${i + 1}. ekran`);
+      dot.addEventListener('click', () => {
+        inlineShow(targetIdx, targetIdx >= inlineIndex ? 1 : -1);
+      });
+      inlineSubDots.appendChild(dot);
+    }
+    inlineRenderedGroup = screen.groupIdx;
+  }
+
+  Array.from(inlineSubDots.children).forEach((dot, i) => {
+    const active = i === screen.subIdx;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-current', active ? 'true' : 'false');
+  });
+}
 
 function inlineSyncUI(index) {
   const screen = YAKORRA_SCREENS[index];
+  if (inlineTitle) inlineTitle.textContent = screen.caption;
+  if (inlineDesc) inlineDesc.textContent = screen.summary;
   if (inlineCounter) {
     inlineCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(YAKORRA_SCREENS.length).padStart(2, '0')}`;
   }
-  if (mobileSummary) {
-    mobileSummary.textContent = screen.summary;
-  }
-  chapterButtons.forEach((btn, i) => {
-    const active = i === index;
+  inlineSyncSubDots(screen);
+
+  chapterButtons.forEach((btn) => {
+    const active = Number(btn.dataset.group) === screen.groupIdx;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
-  mobilePillButtons.forEach((btn, i) => {
-    const active = i === index;
+  mobilePillButtons.forEach((btn) => {
+    const active = Number(btn.dataset.group) === screen.groupIdx;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
@@ -647,7 +775,6 @@ function inlineShow(index, direction) {
   const newIndex = (index + YAKORRA_SCREENS.length) % YAKORRA_SCREENS.length;
   if (newIndex === inlineIndex && inlineCurrentFrame) return;
 
-  // Allow snapping smoothly even if user taps rapidly
   if (inlineAnimating) {
     clearTimeout(inlineAnimTimer);
     inlineAnimating = false;
@@ -676,22 +803,32 @@ function inlineShow(index, direction) {
   });
 }
 
+function inlineSelectGroup(groupIdx) {
+  const start = YAKORRA_GROUP_STARTS[groupIdx];
+  if (typeof start !== 'number') return;
+  const curGroup = YAKORRA_SCREENS[inlineIndex].groupIdx;
+  if (curGroup === groupIdx) {
+    // Clicking the active multi-screen group advances cleanly to its next screen
+    const groupSize = YAKORRA_GROUPS[groupIdx].screens.length;
+    if (groupSize > 1) {
+      const nextSub = (YAKORRA_SCREENS[inlineIndex].subIdx + 1) % groupSize;
+      inlineShow(start + nextSub, 1);
+    }
+    return;
+  }
+  inlineShow(start, start >= inlineIndex ? 1 : -1);
+}
+
 if (inlineScreen) {
   ssPreloadAll();
   inlineSyncUI(0);
 
   chapterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.screen);
-      inlineShow(idx, idx >= inlineIndex ? 1 : -1);
-    });
+    btn.addEventListener('click', () => inlineSelectGroup(Number(btn.dataset.group)));
   });
 
   mobilePillButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.screen);
-      inlineShow(idx, idx >= inlineIndex ? 1 : -1);
-    });
+    btn.addEventListener('click', () => inlineSelectGroup(Number(btn.dataset.group)));
   });
 
   document.getElementById('inlinePrev')?.addEventListener('click', () => inlineShow(inlineIndex - 1, -1));
@@ -765,7 +902,7 @@ function ssShow(index, direction) {
 
   const screen = YAKORRA_SCREENS[newIndex];
   ssIndex = newIndex;
-  if (ssCaption) ssCaption.textContent = `${screen.caption} (${ssIndex + 1}/${YAKORRA_SCREENS.length})`;
+  if (ssCaption) ssCaption.textContent = `${screen.groupName} · ${screen.caption} (${ssIndex + 1}/${YAKORRA_SCREENS.length})`;
   Array.from(ssDots?.children || []).forEach((dot, i) => {
     const active = i === ssIndex;
     dot.classList.toggle('is-active', active);

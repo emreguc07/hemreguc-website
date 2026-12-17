@@ -31,7 +31,7 @@
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Android, iOS",
   "inLanguage": "tr",
-  "description": "Rüyalarını sesli veya yazılı kaydedip yapay zekâ ile hikâyeleştiren, üç ayrı perspektifte yorumlayan ve özel görseller üreten Türkçe rüya günlüğü uygulaması.",
+  "description": "Rüyalarını sesli veya yazılı kaydedip yapay zekâ ile görselleştiren, üç ayrı perspektifte analiz eden, rüyanla sohbet etmeni sağlayan ve Düş Küresi ile paylaşım sunan Türkçe rüya günlüğü uygulaması.",
   "author": {
     "@type": "Person",
     "name": "Hasan Emre Güç",
@@ -44,11 +44,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/assets/screenshots/yakorra-03-gunlugum.webp" type="image/webp">
+<link rel="preload" as="image" href="/assets/screenshots/yakorra-01-acilis.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=5">
+<link rel="stylesheet" href="/css/style.css?v=7">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -101,41 +101,53 @@
             <p class="showcase__motto">Dün gece neredeydin?</p>
             <p class="showcase__desc">
               Sabah uyandığında silinmeye başlayan rüyaları kaybolmadan yakalayan Türkçe rüya günlüğü.
-              Sesle ya da yazıyla anlat; hikâyeye dönüşsün, üç ayrı gözle yorumlansın ve yalnızca o rüyaya
-              ait bir görselle arşivinde saklansın.
+              Sesle ya da yazıyla anlat; rüyan sana özel bir görsele dönüşsün, üç ayrı gözle analiz
+              edilsin, sorular sor ve dilersen hikâye olarak paylaş.
             </p>
           </div>
 
-          <div class="showcase__chapters" id="showcaseChapters" role="tablist" aria-label="Yakorra özellikleri">
-            <button type="button" class="chapter is-active" role="tab" aria-selected="true" data-screen="0">
+          <div class="showcase__chapters" id="showcaseChapters" role="tablist" aria-label="Yakorra ekran grupları">
+            <button type="button" class="chapter is-active" role="tab" aria-selected="true" data-group="0">
               <span class="chapter__num">01</span>
               <span class="chapter__text">
-                <span class="chapter__title">Rüya Günlüğün</span>
-                <span class="chapter__desc">Akıcı hikâye, üç farklı yorum ve o rüyaya özel bir görsel.</span>
+                <span class="chapter__head">
+                  <span class="chapter__title">Açılış</span>
+                  <span class="chapter__count">1 ekran</span>
+                </span>
+                <span class="chapter__desc">Göz yormayan kozmik bir atmosferle rüyalarının dünyasına sakin bir giriş.</span>
               </span>
             </button>
 
-            <button type="button" class="chapter" role="tab" aria-selected="false" data-screen="1">
+            <button type="button" class="chapter" role="tab" aria-selected="false" data-group="1">
               <span class="chapter__num">02</span>
               <span class="chapter__text">
-                <span class="chapter__title">Sesle veya Yazıyla Anlat</span>
-                <span class="chapter__desc">Uyanır uyanmaz tek dokunuşla anlat, otomatik yazıya dökülsün.</span>
+                <span class="chapter__head">
+                  <span class="chapter__title">İlk Yolculuk</span>
+                  <span class="chapter__count">5 ekran</span>
+                </span>
+                <span class="chapter__desc">Anlat, görselleştir, yorumla, arşivle ve keşfet — uygulamayı tanıtan 5 adımlı karşılama.</span>
               </span>
             </button>
 
-            <button type="button" class="chapter" role="tab" aria-selected="false" data-screen="2">
+            <button type="button" class="chapter" role="tab" aria-selected="false" data-group="2">
               <span class="chapter__num">03</span>
               <span class="chapter__text">
-                <span class="chapter__title">Düş Küresi</span>
-                <span class="chapter__desc">Diğer rüyacıların paylaşımlarını keşfet, dilersen anonim paylaş.</span>
+                <span class="chapter__head">
+                  <span class="chapter__title">Anlat &amp; Çözümle</span>
+                  <span class="chapter__count">4 ekran</span>
+                </span>
+                <span class="chapter__desc">Sesli/yazılı kayıt, o geceye özel AI görseli, üçlü bilinçaltı analizi ve rüyana soru sor.</span>
               </span>
             </button>
 
-            <button type="button" class="chapter" role="tab" aria-selected="false" data-screen="3">
+            <button type="button" class="chapter" role="tab" aria-selected="false" data-group="3">
               <span class="chapter__num">04</span>
               <span class="chapter__text">
-                <span class="chapter__title">Gece Dostu Karşılama</span>
-                <span class="chapter__desc">Göz yormayan, dingin ve odaklanmış bir arayüz deneyimi.</span>
+                <span class="chapter__head">
+                  <span class="chapter__title">Keşfet &amp; Paylaş</span>
+                  <span class="chapter__count">2 ekran</span>
+                </span>
+                <span class="chapter__desc">Düş Küresi akışında diğer rüyaları keşfet ya da tek dokunuşla hikâye olarak paylaş.</span>
               </span>
             </button>
           </div>
@@ -153,7 +165,7 @@
             <div class="device" id="inlinePhone" aria-label="Yakorra uygulama ekranı">
               <div class="device__screen" id="inlineScreen">
                 <div class="ss-modal__frame">
-                  <img src="/assets/screenshots/yakorra-03-gunlugum.webp" alt="Yakorra — Rüya Günlüğün">
+                  <img src="/assets/screenshots/yakorra-01-acilis.webp" alt="Yakorra — Düşler Kapısı">
                   <div class="ss-modal__frame-scrim"></div>
                 </div>
               </div>
@@ -164,24 +176,27 @@
               </button>
             </div>
 
+            <div class="device-meta">
+              <p class="device-title" id="inlineTitle" aria-live="polite">Düşler Kapısı</p>
+              <p class="device-subdesc" id="inlineDesc">Göz yormayan kozmik bir atmosferle rüyalarının dünyasına sakin bir giriş.</p>
+            </div>
+
             <div class="device-controls">
               <button type="button" class="device-arrow" id="inlinePrev" aria-label="Önceki ekran">‹</button>
-              <span class="device-counter" id="inlineCounter" aria-live="polite">01 / 04</span>
+              <div class="device-subdots" id="inlineSubDots" role="group" aria-label="Grup ekranları"></div>
+              <span class="device-counter" id="inlineCounter" aria-live="polite">01 / 12</span>
               <button type="button" class="device-arrow" id="inlineNext" aria-label="Sonraki ekran">›</button>
             </div>
           </div>
 
-          <!-- Mobile-only clean pill switcher & active screen summary -->
+          <!-- Mobile-only group selector pills -->
           <div class="mobile-switcher">
-            <div class="mobile-pills" id="mobilePills" role="tablist" aria-label="Ekran seçimi">
-              <button type="button" class="mobile-pill is-active" role="tab" aria-selected="true" data-screen="0">Günlüğüm</button>
-              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-screen="1">Anlat</button>
-              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-screen="2">Düş Küresi</button>
-              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-screen="3">Karşılama</button>
+            <div class="mobile-pills" id="mobilePills" role="tablist" aria-label="Ekran grupları">
+              <button type="button" class="mobile-pill is-active" role="tab" aria-selected="true" data-group="0">Açılış</button>
+              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-group="1">İlk Yolculuk</button>
+              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-group="2">Anlat &amp; Çözümle</button>
+              <button type="button" class="mobile-pill" role="tab" aria-selected="false" data-group="3">Keşfet &amp; Paylaş</button>
             </div>
-            <p class="mobile-summary" id="mobileSummary" aria-live="polite">
-              Akıcı hikâye, üç farklı yorum ve o rüyaya özel bir görsel.
-            </p>
           </div>
         </div>
       </article>
@@ -235,6 +250,6 @@
   </div>
 </div>
 
-<script src="/js/script.js?v=6"></script>
+<script src="/js/script.js?v=7"></script>
 </body>
 </html>

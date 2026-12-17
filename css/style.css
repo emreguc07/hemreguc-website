@@ -648,9 +648,31 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 .chapter__text {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+}
+
+.chapter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chapter__count {
+  font-size: 11px;
+  font-weight: 500;
+  color: #676c7b;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.chapter.is-active .chapter__count {
+  color: #c4b5fd;
 }
 
 .chapter__title {
@@ -747,11 +769,11 @@ body.is-loading { overflow: hidden; height: 100vh; }
   gap: 18px;
 }
 
-/* Sculpted titanium-finish hardware frame */
+/* Sculpted titanium-finish hardware frame matching 1170x2532 iPhone ratio */
 .device {
   position: relative;
-  width: min(290px, 100%);
-  aspect-ratio: 900 / 1862;
+  width: min(286px, 100%);
+  aspect-ratio: 900 / 1948;
   border-radius: 44px;
   padding: 10px;
   background: linear-gradient(155deg, #2d3039 0%, #14151b 46%, #22242d 100%);
@@ -787,7 +809,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 .device--modal {
-  width: min(286px, 62vw, 37vh);
+  width: min(278px, 62vw, 35vh);
 }
 
 .device__screen {
@@ -827,10 +849,72 @@ body.is-loading { overflow: hidden; height: 100vh; }
   transform: scale(1.05);
 }
 
+.device-meta {
+  text-align: center;
+  max-width: 310px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.device-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.device-subdesc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #8b909e;
+}
+
 .device-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+.device-subdots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.device-subdots:empty {
+  display: none;
+}
+
+.device-subdot {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.device-subdot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+.device-subdot.is-active::after {
+  width: 16px;
+  background: #c4b5fd;
 }
 
 .device-arrow {
@@ -860,16 +944,16 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .device-counter {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
-  color: #8b909e;
-  min-width: 52px;
+  color: #747987;
+  min-width: 44px;
   text-align: center;
 }
 
-/* Mobile-only switcher (hidden on desktop) */
+/* Mobile-only group selector pills (hidden on desktop) */
 .mobile-switcher {
   display: none;
   position: relative;
@@ -902,16 +986,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
   border-color: var(--heading);
   color: #08090c;
   font-weight: 600;
-}
-
-.mobile-summary {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #9a9fab;
-  text-align: center;
-  max-width: 310px;
-  min-height: 2.8em;
 }
 
 /* Quiet editorial closing bar below Yakorra */
@@ -1051,21 +1125,25 @@ body.is-loading { overflow: hidden; height: 100vh; }
     height: 300px;
   }
   .device {
-    width: min(244px, 68vw);
+    width: min(240px, 66vw);
     border-radius: 38px;
     padding: 9px;
   }
   .device__screen {
     border-radius: 29px;
   }
-  .device-controls {
-    display: none;
+  .device-wrap {
+    gap: 14px;
+  }
+  .device-arrow {
+    width: 34px;
+    height: 34px;
   }
   .mobile-switcher {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    order: -1;
   }
   .studio-note {
     padding: 18px 20px;
