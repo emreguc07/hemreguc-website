@@ -1399,22 +1399,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
     display: contents;
   }
   .showcase__title-row {
-    order: 1;
-    margin: 2px 0 0;
-    justify-content: center;
-    gap: 12px;
-    max-width: none;
-  }
-  .showcase__title {
-    margin: 0;
-  }
-  .showcase__wordmark {
-    height: 30px;
-  }
-  .showcase__emblem {
-    width: 56px;
-  }
-  .showcase__motto {
     display: none;
   }
   .showcase__stage {
