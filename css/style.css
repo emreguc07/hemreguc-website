@@ -950,6 +950,8 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .device-deck {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1159,12 +1161,14 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 .device-meta {
+  position: relative;
+  z-index: 6;
   text-align: center;
-  max-width: 310px;
-  min-height: 54px;
+  max-width: 320px;
+  min-height: 56px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1176,20 +1180,23 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .device-title {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--heading);
+  color: #ffffff;
   letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
 .device-subdesc {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #8b909e;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c8cdd8;
 }
 
 .device-controls {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 12px;
