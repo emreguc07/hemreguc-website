@@ -549,13 +549,6 @@ const YAKORRA_SCREENS = [
     noteRight: 'İstersen anonim bir rumuzla sen de paylaş',
   },
   {
-    src: '/assets/screenshots/yakorra-05-uyku-sesler.webp',
-    caption: 'Uyku & Sesler',
-    summary: 'Uyku skorunu izle, sakin ses manzaralarıyla uykuya dal.',
-    noteLeft: 'Uyku skorunu takip et',
-    noteRight: 'Rahatlatıcı ses manzaralarıyla uykuya dal',
-  },
-  {
     src: '/assets/screenshots/yakorra-01-splash.webp',
     caption: 'Gece Dostu Karşılama',
     summary: 'Göz yormayan, dingin ve odaklanmış bir arayüz deneyimi.',
