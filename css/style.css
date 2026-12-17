@@ -496,7 +496,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
   max-width: 500px;
 }
 
-/* Main architectural showcase panel */
+/* Main architectural showcase panel with layered Yakorra cosmic atmosphere */
 .showcase {
   position: relative;
   display: grid;
@@ -505,11 +505,17 @@ body.is-loading { overflow: hidden; height: 100vh; }
   align-items: center;
   padding: 52px 56px;
   border-radius: 28px;
-  background: linear-gradient(165deg, #111218 0%, #0c0d11 58%, #0f0e16 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0c0b13;
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 14, 0.42) 0%, rgba(10, 10, 14, 0.06) 35%, rgba(10, 10, 14, 0.12) 72%, rgba(10, 10, 14, 0.6) 100%),
+    linear-gradient(105deg, rgba(11, 10, 17, 0.9) 0%, rgba(12, 10, 20, 0.76) 46%, rgba(15, 10, 26, 0.34) 78%, rgba(11, 10, 17, 0.58) 100%),
+    url('../assets/yakorra-bg.webp');
+  background-size: cover;
+  background-position: right center;
+  border: 1px solid rgba(196, 181, 253, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 32px 90px -30px rgba(0, 0, 0, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 32px 90px -30px rgba(0, 0, 0, 0.82);
   overflow: hidden;
 }
 
@@ -1100,6 +1106,10 @@ body.is-loading { overflow: hidden; height: 100vh; }
     gap: 24px;
     padding: 26px 20px 28px;
     border-radius: 22px;
+    background-image:
+      linear-gradient(180deg, rgba(11, 10, 17, 0.86) 0%, rgba(13, 10, 22, 0.56) 26%, rgba(15, 10, 26, 0.3) 54%, rgba(11, 10, 17, 0.84) 94%),
+      url('../assets/yakorra-bg.webp');
+    background-position: center;
   }
   .showcase__info {
     display: contents;
