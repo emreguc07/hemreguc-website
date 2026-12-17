@@ -620,7 +620,7 @@ const YAKORRA_GROUPS = [
         caption: 'Düş Küresi (Keşfet)',
         summary: 'Tam ekran akışta diğer rüyacıların dünyasını gez, beğen ve yorum bırak.',
         noteLeft: 'Tam ekran keşfet akışı',
-        noteRight: 'Anonim rumuzla topluluk paylaşımı',
+        noteRight: 'Beğeni ve yorumlarla topluluk akışı',
       },
       {
         src: '/assets/screenshots/yakorra-paylas-02-story.webp',
