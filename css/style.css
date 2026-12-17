@@ -518,11 +518,11 @@ body.is-loading { overflow: hidden; height: 100vh; }
   isolation: isolate;
 }
 
-/* Slow-breathing deep purple nebula backdrop (pure GPU transform) */
+/* Slow-breathing deep purple nebula backdrop */
 .showcase__nebula {
   position: absolute;
   inset: -6%;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
   background-image:
     linear-gradient(180deg, rgba(10, 10, 14, 0.42) 0%, rgba(10, 10, 14, 0.06) 35%, rgba(10, 10, 14, 0.12) 72%, rgba(10, 10, 14, 0.62) 100%),
@@ -531,19 +531,18 @@ body.is-loading { overflow: hidden; height: 100vh; }
   background-size: cover;
   background-position: right center;
   animation: nebulaDrift 20s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
 @keyframes nebulaDrift {
-  0%   { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.06); }
 }
 
 /* Cursor-tracking subtle moonlight aura across the stage */
 .showcase__spotlight {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(520px circle at var(--mx) var(--my), rgba(167, 139, 250, 0.14), rgba(129, 140, 248, 0.04) 45%, transparent 70%);
@@ -558,7 +557,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .showcase__stars {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
@@ -915,6 +914,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 .showcase__stage {
   position: relative;
   z-index: 3;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -929,7 +929,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
   border-radius: 50%;
   background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 72%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   animation: stageGlowBreathe 8s ease-in-out infinite alternate;
 }
 
@@ -1162,7 +1162,8 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .device-meta {
   position: relative;
-  z-index: 6;
+  z-index: 10;
+  transform: translate3d(0, 0, 1px);
   text-align: center;
   max-width: 320px;
   min-height: 56px;
@@ -1174,7 +1175,7 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 .device-meta.is-swapping {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translate3d(0, 6px, 1px);
 }
 
 .device-title {
@@ -1191,12 +1192,13 @@ body.is-loading { overflow: hidden; height: 100vh; }
   margin: 0;
   font-size: 13px;
   line-height: 1.55;
-  color: #c8cdd8;
+  color: #d1d5e0;
 }
 
 .device-controls {
   position: relative;
-  z-index: 6;
+  z-index: 10;
+  transform: translate3d(0, 0, 1px);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1400,6 +1402,23 @@ body.is-loading { overflow: hidden; height: 100vh; }
       linear-gradient(180deg, rgba(11, 10, 17, 0.72) 0%, rgba(14, 10, 24, 0.34) 38%, rgba(14, 10, 24, 0.38) 64%, rgba(11, 10, 17, 0.88) 95%),
       url('../assets/yakorra-bg.webp');
     background-position: center;
+    animation: none;
+    transform: none;
+  }
+  .showcase .showcase__header,
+  .showcase .showcase__actions,
+  .showcase .device-wrap {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .showcase__desc,
+  .showcase__badge,
+  .showcase__actions {
+    transform: translate3d(0, 0, 1px);
+  }
+  .stage-card[data-pos="0"] .device-tilt {
+    animation: none;
   }
   .showcase__info,
   .showcase__header {
