@@ -603,6 +603,9 @@ body.is-loading { overflow: hidden; height: 100vh; }
 }
 
 .showcase__header,
+.showcase__badge,
+.showcase__title-row,
+.showcase__desc,
 .showcase__chapters,
 .showcase__actions {
   position: relative;
@@ -1265,41 +1268,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
   text-align: center;
 }
 
-/* Mobile-only group selector pills (hidden on desktop) */
-.mobile-switcher {
-  display: none;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-}
-
-.mobile-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
-
-.mobile-pill {
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.035);
-  color: #9da2b0;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.mobile-pill.is-active {
-  background: var(--heading);
-  border-color: var(--heading);
-  color: #08090c;
-  font-weight: 600;
-}
-
 /* Quiet editorial closing bar below Yakorra */
 .studio-note {
   margin-top: 24px;
@@ -1403,56 +1371,77 @@ body.is-loading { overflow: hidden; height: 100vh; }
 
 @media (max-width: 860px) {
   .projects-page {
-    padding-top: calc(76px + 34px);
-    padding-bottom: 56px;
+    padding-top: calc(76px + 22px);
+    padding-bottom: 52px;
   }
   .projects-intro {
-    margin-bottom: 26px;
+    margin-bottom: 18px;
+  }
+  .projects-sub {
+    display: none;
   }
   .showcase {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    padding: 26px 20px 28px;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 18px 26px;
     border-radius: 22px;
   }
   .showcase__nebula {
     background-image:
-      linear-gradient(180deg, rgba(11, 10, 17, 0.86) 0%, rgba(13, 10, 22, 0.56) 26%, rgba(15, 10, 26, 0.3) 54%, rgba(11, 10, 17, 0.84) 94%),
+      linear-gradient(180deg, rgba(11, 10, 17, 0.72) 0%, rgba(14, 10, 24, 0.34) 38%, rgba(14, 10, 24, 0.38) 64%, rgba(11, 10, 17, 0.88) 95%),
       url('../assets/yakorra-bg.webp');
     background-position: center;
   }
-  .showcase__info {
+  .showcase__info,
+  .showcase__header {
     display: contents;
   }
-  .showcase__header {
+  .showcase__title-row {
     order: 1;
+    margin: 2px 0 0;
+    justify-content: center;
+    gap: 12px;
+    max-width: none;
+  }
+  .showcase__title {
+    margin: 0;
+  }
+  .showcase__wordmark {
+    height: 30px;
+  }
+  .showcase__emblem {
+    width: 56px;
+  }
+  .showcase__motto {
+    display: none;
   }
   .showcase__stage {
     order: 2;
-    gap: 18px;
-    padding: 4px 0 0;
+    width: 100%;
+    padding: 0;
+  }
+  .showcase__desc {
+    order: 3;
+    max-width: 340px;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.65;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .showcase__badge {
+    order: 4;
   }
   .showcase__actions {
-    order: 3;
+    order: 5;
+    width: 100%;
     justify-content: center;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding-top: 4px;
   }
   .showcase__chapters {
     display: none;
-  }
-  .showcase__title-row {
-    margin: 14px 0 14px;
-    gap: 14px;
-    max-width: none;
-  }
-  .showcase__emblem {
-    width: 88px;
-  }
-  .showcase__desc {
-    max-width: none;
   }
   .showcase__glow {
     width: 300px;
@@ -1498,12 +1487,6 @@ body.is-loading { overflow: hidden; height: 100vh; }
   .device-arrow {
     width: 34px;
     height: 34px;
-  }
-  .mobile-switcher {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    order: -1;
   }
   .studio-note {
     padding: 18px 20px;

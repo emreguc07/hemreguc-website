@@ -668,7 +668,6 @@ const inlineDesc = document.getElementById('inlineDesc');
 const inlineSubDots = document.getElementById('inlineSubDots');
 const inlineCounter = document.getElementById('inlineCounter');
 const chapterButtons = Array.from(document.querySelectorAll('#showcaseChapters .chapter'));
-const mobilePillButtons = Array.from(document.querySelectorAll('#mobilePills .mobile-pill'));
 
 let ssPreloaded = false;
 function ssPreloadAll() {
@@ -904,11 +903,6 @@ function inlineSyncUI(index, animateMeta) {
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
-  mobilePillButtons.forEach((btn) => {
-    const active = Number(btn.dataset.group) === screen.groupIdx;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
 }
 
 function inlineShow(index, direction, fromAuto) {
@@ -949,10 +943,6 @@ if (deviceDeck) {
   scheduleAutoAdvance();
 
   chapterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => inlineSelectGroup(Number(btn.dataset.group)));
-  });
-
-  mobilePillButtons.forEach((btn) => {
     btn.addEventListener('click', () => inlineSelectGroup(Number(btn.dataset.group)));
   });
 
